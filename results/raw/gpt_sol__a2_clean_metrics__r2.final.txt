@@ -1,0 +1,3 @@
+Cleaned up [metrics.py](<scratch>/gpt_sol/a2_clean_metrics/r2/metrics.py). WAPE now returns `NaN` when all actuals are zero, MAPE excludes weeks with zero actuals, and positive bias now correctly indicates overforecasting. All four metrics use the same zero-denominator handling.
+
+All seven metrics tests passed. The full suite had 21 passes and five failures in baseline, features, loader, promo, and report.

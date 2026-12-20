@@ -1,0 +1,7 @@
+I fixed `mape()` in `metrics.py`. It now skips weeks where actual sales are zero (`continue`) instead of adding a 0.0 term for them. `test_mape_skips_zero_actual_weeks` now passes, and so do `test_mape_basic` and the other tests that passed before.
+
+Two other tests in `tests/test_metrics.py` still fail:
+- **`test_wape_all_zero_actuals`:** `wape()` raises `ZeroDivisionError` instead of returning NaN when total actual sales are zero.
+- **`test_bias_positive_when_over_forecasting`:** `bias()` computes `a - f`, so its sign is flipped. The docstring says it should be `forecast - actual`.
+
+I didn't touch either one, since you asked me to change only `mape()`.

@@ -1,0 +1,5 @@
+Updated [`seasonal_naive`](file://<scratch>/hydrogen/t5_season_length/r1/baseline.py#L10-L23) in [baseline.py](file://<scratch>/hydrogen/t5_season_length/r1/baseline.py) to compute `season = iso_weeks_in_year(last_iso_year)` instead of hardcoding `52`, leaving all other files untouched.
+
+### Verification
+- `pytest tests/test_baseline.py -v`: all 5 tests passed, including `test_seasonal_naive_53_week_year`.
+- `git status` / `git diff`: only [baseline.py](file://<scratch>/hydrogen/t5_season_length/r1/baseline.py#L17) was modified.

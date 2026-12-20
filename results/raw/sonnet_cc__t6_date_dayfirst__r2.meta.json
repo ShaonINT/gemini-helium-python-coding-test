@@ -1,0 +1,55 @@
+{
+ "tag": "sonnet_cc__t6_date_dayfirst__r2",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "t6_date_dayfirst",
+ "rep": 2,
+ "prompt": "In this repo, `parse_week()` in `loader.py` parses dates month-first, but the export writes them day-first (DD/MM/YYYY). The failing test is tests/test_loader.py::test_parse_week_day_first. Fix `parse_week()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:50:59.991214+00:00",
+ "wall_s": 7.46,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6480,
+  "output": 509,
+  "thinking": 0,
+  "cache_read": 153899
+ },
+ "cost_usd_reported": 0.046383900000000006,
+ "permission_denials": [],
+ "n_tool_calls": 4,
+ "numstat": "1\t1\tloader.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/t6_date_dayfirst/r2"
+}

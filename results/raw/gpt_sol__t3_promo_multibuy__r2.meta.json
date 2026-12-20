@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t3_promo_multibuy__r2",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t3_promo_multibuy",
+ "rep": 2,
+ "prompt": "In this repo, `is_promo()` in `promo.py` ignores multi-buy rows (promo_type values starting with MULTI_BUY), so they are not counted as promotions. The failing test is tests/test_promo.py::test_multi_buy_is_promo. Fix `is_promo()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:39:35.742388+00:00",
+ "wall_s": 15.07,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6410,
+  "output": 323,
+  "thinking": 0,
+  "cache_read": 70986
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "raw_usage": [
+  {
+   "input_tokens": 77396,
+   "cached_input_tokens": 70986,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 323,
+   "reasoning_output_tokens": 0
+  }
+ ],
+ "numstat": "1\t1\tpromo.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t3_promo_multibuy/r2"
+}

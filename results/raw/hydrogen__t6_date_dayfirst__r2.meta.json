@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t6_date_dayfirst__r2",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t6_date_dayfirst",
+ "rep": 2,
+ "prompt": "In this repo, `parse_week()` in `loader.py` parses dates month-first, but the export writes them day-first (DD/MM/YYYY). The failing test is tests/test_loader.py::test_parse_week_day_first. Fix `parse_week()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:53:59.022611+00:00",
+ "wall_s": 21.84,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 13779,
+  "output": 750,
+  "thinking": 235,
+  "cache_read": 170730
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "numstat": "1\t1\tloader.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t6_date_dayfirst/r2"
+}

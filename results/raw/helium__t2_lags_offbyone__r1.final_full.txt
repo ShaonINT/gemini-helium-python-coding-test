@@ -1,0 +1,17 @@
+Fixed the off-by-one bug in `make_lags()` in [features.py](file://<scratch>/helium/t2_lags_offbyone/r1/features.py#L12) by changing:
+
+```python
+shift = k + 1
+```
+
+to:
+
+```python
+shift = k
+```
+
+No other files or functions were modified.
+
+### Verification
+- `pytest` ran all 26 tests: all 4 tests in [test_features.py](file://<scratch>/helium/t2_lags_offbyone/r1/tests/test_features.py) (including `test_make_lags_lag1_is_last_week`) **passed**.
+- 7 unrelated pre-existing failures remain in `test_baseline.py`, `test_loader.py`, `test_metrics.py`, `test_promo.py`, and `test_report.py` (untouched per your instructions).

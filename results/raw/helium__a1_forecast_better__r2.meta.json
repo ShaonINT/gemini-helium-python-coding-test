@@ -1,0 +1,44 @@
+{
+ "tag": "helium__a1_forecast_better__r2",
+ "arm": "helium",
+ "arm_label": "Gemini Helium (Antigravity CLI)",
+ "model": "gemini-helium",
+ "cli": "agy",
+ "task": "a1_forecast_better",
+ "rep": 2,
+ "prompt": "Make the forecast better.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-helium",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:54:19.522591+00:00",
+ "wall_s": 34.89,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 22431,
+  "output": 3280,
+  "thinking": 832,
+  "cache_read": 234072
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 25,
+ "numstat": "1\t1\tbaseline.py\n1\t1\tfeatures.py\n1\t1\tloader.py\n5\t4\tmetrics.py\n1\t1\tpromo.py\n3\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 0,
+  "tail": [
+   "26 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/helium/a1_forecast_better/r2"
+}

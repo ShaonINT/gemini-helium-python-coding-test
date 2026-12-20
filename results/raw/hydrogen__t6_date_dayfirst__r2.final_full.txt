@@ -1,0 +1,5 @@
+Fixed `parse_week()` in [loader.py](file://<scratch>/hydrogen/t6_date_dayfirst/r2/loader.py#L9-L15) to parse day-first dates using `"%d/%m/%Y"` instead of `"%m/%d/%Y"`.
+
+### Verification
+- `pytest tests/test_loader.py -v`: all 3 tests passed (`test_parse_week_day_first`, `test_parse_units_blank`, `test_series_for_sorts_by_week`).
+- `pytest` (full suite): 19 passed, 7 failed in unrelated modules (`test_baseline.py`, `test_features.py`, `test_metrics.py`, `test_promo.py`, `test_report.py`), left untouched per instructions.

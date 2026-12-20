@@ -1,0 +1,10 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..726b1b1 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -26,3 +26,2 @@ def mape(actual, forecast):
+-            terms.append(0.0)
+-        else:
+-            terms.append(abs(a - f) / abs(a))
++            continue
++        terms.append(abs(a - f) / abs(a))

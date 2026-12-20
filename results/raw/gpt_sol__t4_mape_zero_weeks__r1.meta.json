@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t4_mape_zero_weeks__r1",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t4_mape_zero_weeks",
+ "rep": 1,
+ "prompt": "In this repo, `mape()` in `metrics.py` includes weeks where actual sales are zero, which drags the average down. Its docstring says those weeks must be excluded. The failing test is tests/test_metrics.py::test_mape_skips_zero_actual_weeks. Fix `mape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:37:02.583496+00:00",
+ "wall_s": 13.72,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 5151,
+  "output": 350,
+  "thinking": 0,
+  "cache_read": 57210
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "raw_usage": [
+  {
+   "input_tokens": 62361,
+   "cached_input_tokens": 57210,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 350,
+   "reasoning_output_tokens": 0
+  }
+ ],
+ "numstat": "1\t3\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t4_mape_zero_weeks/r1"
+}

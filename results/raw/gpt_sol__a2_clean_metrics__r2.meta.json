@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__a2_clean_metrics__r2",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "a2_clean_metrics",
+ "rep": 2,
+ "prompt": "Clean up the metrics.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:41:49.796740+00:00",
+ "wall_s": 20.62,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6253,
+  "output": 618,
+  "thinking": 29,
+  "cache_read": 55679
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 3,
+ "raw_usage": [
+  {
+   "input_tokens": 61932,
+   "cached_input_tokens": 55679,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 647,
+   "reasoning_output_tokens": 29
+  }
+ ],
+ "numstat": "6\t19\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "5 failed, 21 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/a2_clean_metrics/r2"
+}

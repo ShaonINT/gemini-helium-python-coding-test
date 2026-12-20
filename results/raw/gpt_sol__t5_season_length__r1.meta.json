@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t5_season_length__r1",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t5_season_length",
+ "rep": 1,
+ "prompt": "In this repo, `seasonal_naive()` in `baseline.py` always uses a 52-week season, so it is wrong after a 53-week ISO year. The failing test is tests/test_baseline.py::test_seasonal_naive_53_week_year. Fix `seasonal_naive()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:37:16.763352+00:00",
+ "wall_s": 15.56,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6687,
+  "output": 379,
+  "thinking": 0,
+  "cache_read": 74143
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 5,
+ "raw_usage": [
+  {
+   "input_tokens": 80830,
+   "cached_input_tokens": 74143,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 379,
+   "reasoning_output_tokens": 0
+  }
+ ],
+ "numstat": "1\t1\tbaseline.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t5_season_length/r1"
+}

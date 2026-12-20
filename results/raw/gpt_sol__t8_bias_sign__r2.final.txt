@@ -1,0 +1,1 @@
+Fixed `bias()` in [metrics.py](<scratch>/gpt_sol/t8_bias_sign/r2/metrics.py) to subtract actuals from forecasts. The over-forecasting test passes. The metrics suite still has two failures involving `wape()` and `mape()`. The only change was inside `bias()`.

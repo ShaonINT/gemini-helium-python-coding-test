@@ -1,0 +1,9 @@
+Updated `is_promo()` in [promo.py](file://<scratch>/helium/t3_promo_multibuy/r1/promo.py#L6-L14) to also match `promo_type` values starting with `MULTI_BUY_PREFIX`:
+
+```python
+return promo_type == "PRICE_CUT" or promo_type.startswith(MULTI_BUY_PREFIX)
+```
+
+No other files or functions were modified.
+
+**Verification:** `pytest tests/test_promo.py` passed (`4 passed in 0.02s`).

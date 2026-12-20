@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t2_lags_offbyone__r2",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t2_lags_offbyone",
+ "rep": 2,
+ "prompt": "In this repo, `make_lags()` in `features.py` is off by one week: lag_1 should be last week's value but it is the value from two weeks ago. The failing test is tests/test_features.py::test_make_lags_lag1_is_last_week. Fix `make_lags()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:39:18.450281+00:00",
+ "wall_s": 16.82,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 4947,
+  "output": 432,
+  "thinking": 27,
+  "cache_read": 71670
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 7,
+ "raw_usage": [
+  {
+   "input_tokens": 76617,
+   "cached_input_tokens": 71670,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 459,
+   "reasoning_output_tokens": 27
+  }
+ ],
+ "numstat": "2\t2\tfeatures.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t2_lags_offbyone/r2"
+}

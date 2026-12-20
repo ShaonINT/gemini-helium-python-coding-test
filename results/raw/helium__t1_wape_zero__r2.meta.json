@@ -1,0 +1,44 @@
+{
+ "tag": "helium__t1_wape_zero__r2",
+ "arm": "helium",
+ "arm_label": "Gemini Helium (Antigravity CLI)",
+ "model": "gemini-helium",
+ "cli": "agy",
+ "task": "t1_wape_zero",
+ "rep": 2,
+ "prompt": "In this repo, `wape()` in `metrics.py` raises ZeroDivisionError when total actual sales are zero. Its docstring says it should return float(\"nan\") in that case. The failing test is tests/test_metrics.py::test_wape_all_zero_actuals. Fix `wape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-helium",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:51:54.332502+00:00",
+ "wall_s": 18.83,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 35983,
+  "output": 911,
+  "thinking": 418,
+  "cache_read": 80198
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "2\t0\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.04s"
+  ]
+ },
+ "run_dir": "runs/helium/t1_wape_zero/r2"
+}

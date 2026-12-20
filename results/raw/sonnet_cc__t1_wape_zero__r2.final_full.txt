@@ -1,0 +1,1 @@
+I fixed `wape()` in `metrics.py` so it returns `float("nan")` when total actual sales are zero, as its docstring says. I added a check that returns `nan` when the denominator is 0, before the division. The two wape tests now pass, including `test_wape_all_zero_actuals`. I didn't run the other tests in the file, and nothing else in the repo was changed.

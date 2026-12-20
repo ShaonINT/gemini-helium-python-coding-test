@@ -1,0 +1,1 @@
+Updated [`is_promo()`](<scratch>/gpt_sol/t3_promo_multibuy/r1/promo.py:6) to recognize any normalized `promo_type` starting with `MULTI_BUY`. The change is confined to that function. All four tests in `tests/test_promo.py` pass.

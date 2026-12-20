@@ -1,0 +1,3 @@
+I fixed `is_promo()` in `promo.py` so multi-buy rows now count as promotions. It returns true for `PRICE_CUT` and for any `promo_type` that starts with `MULTI_BUY`. The change is one line, and I didn't touch anything else.
+
+All 4 tests in `tests/test_promo.py` pass, including `test_multi_buy_is_promo`. I didn't run the rest of the test suite.

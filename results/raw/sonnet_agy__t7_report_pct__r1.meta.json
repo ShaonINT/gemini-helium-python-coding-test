@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__t7_report_pct__r1",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "t7_report_pct",
+ "rep": 1,
+ "prompt": "In this repo, `add_total_row()` in `report.py` sums the per-store promo_share_pct values for the ALL STORES row instead of recomputing the share from the totals. The failing test is tests/test_report.py::test_total_row_recomputes_share. Fix `add_total_row()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:50:26.100618+00:00",
+ "wall_s": 18.14,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 36029,
+  "output": 746,
+  "thinking": 0,
+  "cache_read": 139293
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "3\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/t7_report_pct/r1"
+}

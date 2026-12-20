@@ -1,0 +1,5 @@
+Fixed eight bugs in the weekly sales forecasting pipeline. The seasonal-naive forecast now uses the correct history for 53-week ISO years. Sales dates parse day-first, lag features point to the intended weeks, and multi-buy deals count as promotions.
+
+WAPE and MAPE now handle zero sales as documented, positive bias indicates overforecasting, and the all-store promotion share is calculated from total units.
+
+All 26 tests passed. I also verified that the bundled export loads all 10,400 rows across 104 consecutive weeks and checked the 53-week rollover separately. These checks establish correctness. Forecast accuracy was not backtested.

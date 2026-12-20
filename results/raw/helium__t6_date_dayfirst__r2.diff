@@ -1,0 +1,7 @@
+diff --git a/loader.py b/loader.py
+index d5aa8d5..056d62c 100644
+--- a/loader.py
++++ b/loader.py
+@@ -15 +15 @@ def parse_week(text):
+-    return datetime.strptime(text.strip(), "%m/%d/%Y").date()
++    return datetime.strptime(text.strip(), "%d/%m/%Y").date()

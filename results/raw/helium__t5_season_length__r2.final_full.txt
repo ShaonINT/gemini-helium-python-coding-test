@@ -1,0 +1,18 @@
+Fixed `seasonal_naive()` in [baseline.py](file://<scratch>/helium/t5_season_length/r2/baseline.py#L17) to compute the season length with `iso_weeks_in_year(last_iso_year)` instead of hardcoding `52`:
+
+```python
+season = iso_weeks_in_year(last_iso_year)
+```
+
+No other files or functions were modified.
+
+**Verification (`pytest`):**
+- `tests/test_baseline.py`: all 5 tests passed (including `test_seasonal_naive_53_week_year`).
+- Pre-existing failures in other test files were left untouched as requested:
+  - `tests/test_features.py::test_make_lags_lag1_is_last_week`
+  - `tests/test_loader.py::test_parse_week_day_first`
+  - `tests/test_metrics.py::test_wape_all_zero_actuals`
+  - `tests/test_metrics.py::test_mape_skips_zero_actual_weeks`
+  - `tests/test_metrics.py::test_bias_positive_when_over_forecasting`
+  - `tests/test_promo.py::test_multi_buy_is_promo`
+  - `tests/test_report.py::test_total_row_recomputes_share`

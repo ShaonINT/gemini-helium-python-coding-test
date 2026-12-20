@@ -1,0 +1,10 @@
+diff --git a/features.py b/features.py
+index a3a1314..7cef370 100644
+--- a/features.py
++++ b/features.py
+@@ -12 +12 @@ def make_lags(series, lags=(1, 2, 4, 52)):
+-        shift = k + 1
++        shift = k
+@@ -16 +16 @@ def make_lags(series, lags=(1, 2, 4, 52)):
+-            out["lag_%d" % k] = [None] * shift + list(series[:-shift])
++            out["lag_%d" % k] = [None] * shift + list(series[:len(series) - shift])

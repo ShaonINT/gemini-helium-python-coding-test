@@ -1,0 +1,3 @@
+I’ll check `wape()`, make the fix there, and run the failing test.
+
+[`wape()`](<scratch>/gpt_sol/t1_wape_zero/r1/metrics.py:6) now returns `float("nan")` when total absolute actual sales are zero. Only `wape()` was changed. `test_wape_all_zero_actuals` passed.

@@ -1,0 +1,7 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..9cd89c1 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -14 +14 @@ def wape(actual, forecast):
+-    return num / den
++    return _safe_div(num, den)

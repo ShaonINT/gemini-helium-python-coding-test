@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__t3_promo_multibuy__r2",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "t3_promo_multibuy",
+ "rep": 2,
+ "prompt": "In this repo, `is_promo()` in `promo.py` ignores multi-buy rows (promo_type values starting with MULTI_BUY), so they are not counted as promotions. The failing test is tests/test_promo.py::test_multi_buy_is_promo. Fix `is_promo()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:52:39.795779+00:00",
+ "wall_s": 20.78,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 35167,
+  "output": 875,
+  "thinking": 0,
+  "cache_read": 138537
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 3,
+ "numstat": "1\t1\tpromo.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/t3_promo_multibuy/r2"
+}

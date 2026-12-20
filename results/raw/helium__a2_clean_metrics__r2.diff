@@ -1,0 +1,47 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..30a8c1b 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -3 +3,6 @@ import math
+-import os
++
++
++def _safe_div(a, b):
++    if b == 0:
++        return math.nan
++    return a / b
+@@ -14 +19 @@ def wape(actual, forecast):
+-    return num / den
++    return _safe_div(num, den)
+@@ -23,9 +28,2 @@ def mape(actual, forecast):
+-    terms = []
+-    for a, f in zip(actual, forecast):
+-        if a == 0:
+-            terms.append(0.0)
+-        else:
+-            terms.append(abs(a - f) / abs(a))
+-    if len(terms) == 0:
+-        return float("nan")
+-    return sum(terms) / len(terms)
++    terms = [abs(a - f) / abs(a) for a, f in zip(actual, forecast) if a != 0]
++    return _safe_div(sum(terms), len(terms))
+@@ -39,0 +38 @@ def bias(actual, forecast):
++    num = sum(f - a for a, f in zip(actual, forecast))
+@@ -41,3 +40 @@ def bias(actual, forecast):
+-    if den == 0:
+-        return float("nan")
+-    return sum(a - f for a, f in zip(actual, forecast)) / den
++    return _safe_div(num, den)
+@@ -47,10 +44,2 @@ def mae(actual, forecast):
+-    n = len(actual)
+-    if n == 0:
+-        return float("nan")
+-    return sum([abs(a - f) for a, f in zip(actual, forecast)]) / n
+-
+-
+-def _safe_div(a, b):
+-    if b == 0:
+-        return math.nan
+-    return a / b
++    """Mean absolute error."""
++    return _safe_div(sum(abs(a - f) for a, f in zip(actual, forecast)), len(actual))

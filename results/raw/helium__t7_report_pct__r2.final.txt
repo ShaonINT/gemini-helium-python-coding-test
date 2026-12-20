@@ -1,0 +1,9 @@
+Fixed `add_total_row()` in [report.py](file://<scratch>/helium/t7_report_pct/r2/report.py#L21-L32) so it no longer sums per-store `promo_share_pct` values and instead recomputes the combined share from the totals:
+
+```python
+total["promo_share_pct"] = 100.0 * total["promo_units"] / total["units"] if total["units"] else 0.0
+```
+
+This matches the calculation in `store_rows()` and handles the `total["units"] == 0` case safely.
+
+**Verification:** `pytest -v tests/test_report.py` passed (`3 passed in 0.01s`), including `test_total_row_recomputes_share`. No other files or functions were modified.

@@ -1,0 +1,7 @@
+diff --git a/report.py b/report.py
+index 8bdb9b4..f507488 100644
+--- a/report.py
++++ b/report.py
+@@ -31 +31 @@ def add_total_row(summary):
+-        total["promo_share_pct"] += s["promo_share_pct"]
++    total["promo_share_pct"] = 100.0 * total["promo_units"] / total["units"] if total["units"] else 0.0

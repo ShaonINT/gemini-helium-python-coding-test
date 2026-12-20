@@ -1,0 +1,3 @@
+Updated `parse_week()` in [loader.py](<scratch>/gpt_sol/t6_date_dayfirst/r2/loader.py:9) to parse dates as `DD/MM/YYYY`. This was the only repository change.
+
+`test_parse_week_day_first` passes. The full suite had 19 passes and 7 failures outside the loader tests.

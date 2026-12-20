@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t7_report_pct__r1",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t7_report_pct",
+ "rep": 1,
+ "prompt": "In this repo, `add_total_row()` in `report.py` sums the per-store promo_share_pct values for the ALL STORES row instead of recomputing the share from the totals. The failing test is tests/test_report.py::test_total_row_recomputes_share. Fix `add_total_row()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:37:32.771328+00:00",
+ "wall_s": 19.42,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6680,
+  "output": 399,
+  "thinking": 0,
+  "cache_read": 72477
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "raw_usage": [
+  {
+   "input_tokens": 79157,
+   "cached_input_tokens": 72477,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 399,
+   "reasoning_output_tokens": 0
+  }
+ ],
+ "numstat": "2\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.02s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t7_report_pct/r1"
+}

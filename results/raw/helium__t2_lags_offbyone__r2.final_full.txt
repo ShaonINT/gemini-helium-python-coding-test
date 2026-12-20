@@ -1,0 +1,6 @@
+Fixed the off-by-one bug in `make_lags()` in [features.py](file://<scratch>/helium/t2_lags_offbyone/r2/features.py#L4-L17) by changing line 12 from `shift = k + 1` to `shift = k` so `lag_k[t]` references week `t - k` (`lag_1` is last week).
+
+### Verification
+- `pytest -v`:
+  - `tests/test_features.py`: **4 passed** (including `test_make_lags_lag1_is_last_week`, `test_make_lags_keeps_length`, `test_rolling_mean_excludes_current_week`, `test_build_features_has_promo_when_given`).
+  - Full suite: 19 passed, 7 failed in other modules (`tests/test_baseline.py`, `tests/test_loader.py`, `tests/test_metrics.py`, `tests/test_promo.py`, `tests/test_report.py`), left untouched as requested.

@@ -1,0 +1,3 @@
+I fixed `make_lags()` in `features.py`. The shift was `k + 1` and is now `k`, so `lag_1` is last week's value instead of the value from two weeks ago.
+
+All 4 tests in `tests/test_features.py` pass, including `test_make_lags_lag1_is_last_week`. I changed nothing else in the repo.

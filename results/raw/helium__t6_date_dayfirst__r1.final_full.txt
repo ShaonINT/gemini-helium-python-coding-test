@@ -1,0 +1,4 @@
+Updated `parse_week()` in [loader.py](file://<scratch>/helium/t6_date_dayfirst/r1/loader.py#L9-L15) to parse dates with `"%d/%m/%Y"` instead of `"%m/%d/%Y"`. No other files were modified.
+
+**Verification:**
+- `pytest tests/test_loader.py::test_parse_week_day_first` → `1 passed in 0.01s`.

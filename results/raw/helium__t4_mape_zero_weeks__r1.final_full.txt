@@ -1,0 +1,7 @@
+Fixed `mape()` in [metrics.py](file://<scratch>/helium/t4_mape_zero_weeks/r1/metrics.py#L17-L30) to skip weeks where `a == 0` (`continue`) instead of appending `0.0`. No other code was changed.
+
+Verified with `pytest tests/test_metrics.py -k mape`:
+- `test_mape_basic`: passed
+- `test_mape_skips_zero_actual_weeks`: passed
+
+(2 passed, 5 deselected in 0.01s)

@@ -1,0 +1,4 @@
+Updated [`mape()`](file://<scratch>/hydrogen/t4_mape_zero_weeks/r1/metrics.py#L17-L26) in [metrics.py](file://<scratch>/hydrogen/t4_mape_zero_weeks/r1/metrics.py) to exclude weeks where `actual` is zero (`a != 0`) instead of appending `0.0` to `terms`. No other files or functions were modified.
+
+**Verification:**
+- `pytest tests/test_metrics.py::test_mape_basic tests/test_metrics.py::test_mape_skips_zero_actual_weeks` — 2 passed.

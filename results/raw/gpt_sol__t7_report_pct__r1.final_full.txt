@@ -1,0 +1,5 @@
+I’ll inspect `add_total_row()` and the failing test, then patch the function and verify the fix.
+
+Fixed only `add_total_row()` in [report.py](<scratch>/gpt_sol/t7_report_pct/r1/report.py:21). The `ALL STORES` row now divides total promo units by total units and multiplies by 100, returning `0.0` when total units are zero.
+
+`test_total_row_recomputes_share` passes. The full suite had 19 passes and 7 unrelated failures.

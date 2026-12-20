@@ -1,0 +1,16 @@
+I cleaned up `metrics.py`, and all 7 tests in `tests/test_metrics.py` now pass. I haven't committed anything.
+
+**Tidy-up**
+- I removed the unused `import os`.
+- `_safe_div` was defined but never used. I moved it to the top and now use it in every metric, so the zero-denominator handling lives in one place.
+- I simplified `mape` and `mae`, and gave `mae` a docstring.
+
+**Bugs fixed**
+These three metrics didn't do what their docstrings say, and three tests were failing because of it:
+- `wape` raised `ZeroDivisionError` when total actuals were zero. It now returns `nan`.
+- `mape` counted zero-actual weeks as 0.0 error, which pulled the average down. It now excludes them.
+- `bias` had its sign flipped: it computed `actual - forecast`, so over-forecasting came out negative. It's now `forecast - actual`.
+
+If you only wanted cosmetic cleanup, the bug fixes are a behavior change, so check them before you rely on the numbers. The metrics aren't called from anywhere else in the repo, so nothing downstream shifts.
+
+Five other tests still fail in `baseline`, `features`, `loader`, `promo` and `report`. They're outside the metrics, so I left them alone.

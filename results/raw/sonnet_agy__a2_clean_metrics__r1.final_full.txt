@@ -1,0 +1,14 @@
+Let me look at the workspace first.
+I cleaned up [metrics.py](file://<scratch>/sonnet_agy/a2_clean_metrics/r1/metrics.py). All 7 tests in `tests/test_metrics.py` now pass. I read "clean up" as including bug fixes, not only tidying.
+
+**Bugs fixed** (each one contradicted its docstring):
+- **`wape`:** it raised `ZeroDivisionError` when total actuals were zero. It now returns NaN.
+- **`mape`:** it counted zero-actual weeks as 0.0 error, which dragged the average down. It now skips those weeks and returns NaN if none remain.
+- **`bias`:** the sign was flipped (`actual - forecast`). It is now `forecast - actual`, so over-forecasting is positive.
+
+**Tidying:**
+- `wape`, `mape`, `bias` and `mae` now all go through `_safe_div`, which was previously defined but never used.
+- I removed the unused `os` import.
+- I added a docstring to `mae`.
+
+**Not touched:** 5 other tests still fail, in the baseline, features, loader, promo and report modules. They look like separate bugs outside the metrics, so I left them. I can fix them if you want.

@@ -1,0 +1,12 @@
+I cleaned up [metrics.py](file://<scratch>/helium/a2_clean_metrics/r1/metrics.py) and fixed the bugs in it:
+
+- Removed unused `import os`.
+- Reused `_safe_div` across `wape`, `mape`, `bias`, and `mae` so zero-denominator cases consistently return `math.nan`.
+- **`wape`**: Now returns `math.nan` when total actual sales are zero instead of raising `ZeroDivisionError`.
+- **`mape`**: Now skips weeks where `actual == 0` instead of appending `0.0`.
+- **`bias`**: Fixed sign from `a - f` to `f - a` so positive values indicate over-forecasting.
+- **`mae`**: Added a docstring and replaced the unnecessary list comprehension inside `sum([...])` with a generator expression.
+
+### Verification
+- `pytest tests/test_metrics.py -v`: **7 passed** (previously 3 failed, 4 passed).
+- Unrelated failures remain untouched in `baseline.py`, `features.py`, `loader.py`, `promo.py`, and `report.py` (5 failing tests in the full suite). Let me know if you'd like those addressed as well.

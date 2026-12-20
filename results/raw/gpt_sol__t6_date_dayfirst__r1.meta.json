@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__t6_date_dayfirst__r1",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "t6_date_dayfirst",
+ "rep": 1,
+ "prompt": "In this repo, `parse_week()` in `loader.py` parses dates month-first, but the export writes them day-first (DD/MM/YYYY). The failing test is tests/test_loader.py::test_parse_week_day_first. Fix `parse_week()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:35:57.056232+00:00",
+ "wall_s": 17.9,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 5842,
+  "output": 356,
+  "thinking": 0,
+  "cache_read": 88298
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 5,
+ "raw_usage": [
+  {
+   "input_tokens": 94140,
+   "cached_input_tokens": 88298,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 356,
+   "reasoning_output_tokens": 0
+  }
+ ],
+ "numstat": "1\t1\tloader.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/t6_date_dayfirst/r1"
+}

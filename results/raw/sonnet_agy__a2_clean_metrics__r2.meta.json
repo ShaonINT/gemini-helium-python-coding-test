@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__a2_clean_metrics__r2",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "a2_clean_metrics",
+ "rep": 2,
+ "prompt": "Clean up the metrics.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:55:06.357155+00:00",
+ "wall_s": 25.61,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 38670,
+  "output": 1765,
+  "thinking": 0,
+  "cache_read": 182484
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "15\t25\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "5 failed, 21 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/a2_clean_metrics/r2"
+}

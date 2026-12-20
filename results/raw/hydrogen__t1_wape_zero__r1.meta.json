@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t1_wape_zero__r1",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t1_wape_zero",
+ "rep": 1,
+ "prompt": "In this repo, `wape()` in `metrics.py` raises ZeroDivisionError when total actual sales are zero. Its docstring says it should return float(\"nan\") in that case. The failing test is tests/test_metrics.py::test_wape_all_zero_actuals. Fix `wape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:48:11.373222+00:00",
+ "wall_s": 21.95,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 15212,
+  "output": 1142,
+  "thinking": 496,
+  "cache_read": 162912
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 7,
+ "numstat": "2\t0\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t1_wape_zero/r1"
+}

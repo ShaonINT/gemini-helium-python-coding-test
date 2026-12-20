@@ -1,0 +1,5 @@
+Fixed the sign in `bias()` in [metrics.py](file://<scratch>/helium/t8_bias_sign/r1/metrics.py#L43) so it computes `sum(f - a for a, f in zip(actual, forecast)) / den` instead of `a - f`. No other code was modified.
+
+### Verification
+- `pytest tests/test_metrics.py::test_bias_positive_when_over_forecasting tests/test_metrics.py::test_bias_zero_when_perfect` → **2 passed** (`0.01s`).
+- `git status -s` shows only `metrics.py` modified with a 1-line diff.

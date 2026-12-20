@@ -1,0 +1,57 @@
+{
+ "tag": "gpt_sol__a1_forecast_better__r2",
+ "arm": "gpt_sol",
+ "arm_label": "GPT-6.2 Sol (Codex CLI)",
+ "model": "gpt-6.2-sol",
+ "cli": "codex",
+ "task": "a1_forecast_better",
+ "rep": 2,
+ "prompt": "Make the forecast better.",
+ "cmd": [
+  "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex",
+  "exec",
+  "<prompt>",
+  "--ignore-user-config",
+  "--ignore-rules",
+  "--ephemeral",
+  "--skip-git-repo-check",
+  "--json",
+  "-s",
+  "workspace-write",
+  "-c",
+  "approval_policy=\"never\"",
+  "-m",
+  "gpt-6.2-sol"
+ ],
+ "started_utc": "2026-12-19T15:41:05.209983+00:00",
+ "wall_s": 44.12,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 11355,
+  "output": 1659,
+  "thinking": 85,
+  "cache_read": 101707
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 5,
+ "raw_usage": [
+  {
+   "input_tokens": 113062,
+   "cached_input_tokens": 101707,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1744,
+   "reasoning_output_tokens": 85
+  }
+ ],
+ "numstat": "6\t0\tREADME.md\n1\t1\tbaseline.py\n4\t2\tfeatures.py\n71\t0\tforecast.py\n1\t1\tloader.py\n3\t6\tmetrics.py\n1\t1\tpromo.py\n2\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 0,
+  "tail": [
+   "26 passed in 0.02s"
+  ]
+ },
+ "run_dir": "runs/gpt_sol/a1_forecast_better/r2"
+}

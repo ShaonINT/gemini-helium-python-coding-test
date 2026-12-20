@@ -1,0 +1,3 @@
+Fixed `bias()` in [metrics.py](file://<scratch>/hydrogen/t8_bias_sign/r1/metrics.py#L34-L43) by changing `sum(a - f for a, f in zip(actual, forecast)) / den` to `sum(f - a for a, f in zip(actual, forecast)) / den` so over-forecasting produces a positive bias.
+
+Verified with `pytest tests/test_metrics.py::test_bias_positive_when_over_forecasting` (1 passed) and confirmed via `git diff` that no other files or functions were modified.

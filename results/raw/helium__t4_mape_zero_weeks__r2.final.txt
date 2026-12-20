@@ -1,0 +1,9 @@
+Fixed `mape()` in [metrics.py](file://<scratch>/helium/t4_mape_zero_weeks/r2/metrics.py#L17-L30) to skip zero-actual weeks with `continue` instead of appending `0.0`, leaving all other functions and files unchanged.
+
+Verified with:
+```
+pytest tests/test_metrics.py::test_mape_skips_zero_actual_weeks tests/test_metrics.py::test_mape_basic
+```
+Result: `2 passed in 0.01s`.
+
+As a heads-up (not modified per your request), I also noticed `wape()` and `bias()` have separate bugs relative to their docstrings (`wape()` divides by zero when total actual sales are zero, and `bias()` uses `a - f` instead of `f - a`).

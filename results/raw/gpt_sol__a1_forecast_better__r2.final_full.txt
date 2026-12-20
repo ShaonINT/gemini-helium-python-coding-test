@@ -1,0 +1,9 @@
+I’ll inspect the forecast and how it’s evaluated, then use what I find to guide the improvement.
+
+The CSV loader rejects the dates in the bundled export, and eight tests expose errors in the forecast, metrics, and reporting. I’ll fix those and compare a smoothed seasonal forecast with the corrected baseline on held-out weeks.
+
+Added a smoothed weekly sales forecast. On the bundled synthetic data, it reduced WAPE from **25.91% to 19.23%** against the corrected seasonal-naive baseline, a 6.68 percentage-point improvement. The backtest trained on the first 52 weeks and evaluated the following 52 weeks across all store and SKU pairs.
+
+The forecast fits one annual cycle and averages promotion effects into the sales level. I also fixed date parsing, lag alignment, 53-week ISO handling, and errors in the accuracy metrics and promotion reporting.
+
+All 26 tests pass. Run `python3 forecast.py` to reproduce the comparison.

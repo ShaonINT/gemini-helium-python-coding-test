@@ -1,0 +1,55 @@
+{
+ "tag": "sonnet_cc__t1_wape_zero__r1",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "t1_wape_zero",
+ "rep": 1,
+ "prompt": "In this repo, `wape()` in `metrics.py` raises ZeroDivisionError when total actual sales are zero. Its docstring says it should return float(\"nan\") in that case. The failing test is tests/test_metrics.py::test_wape_all_zero_actuals. Fix `wape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:48:11.447117+00:00",
+ "wall_s": 9.48,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6225,
+  "output": 631,
+  "thinking": 0,
+  "cache_read": 153091
+ },
+ "cost_usd_reported": 0.046503100000000006,
+ "permission_denials": [],
+ "n_tool_calls": 4,
+ "numstat": "2\t0\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/t1_wape_zero/r1"
+}

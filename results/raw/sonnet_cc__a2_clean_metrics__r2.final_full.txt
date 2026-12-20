@@ -1,0 +1,14 @@
+I cleaned up `metrics.py`, and all 7 tests in `tests/test_metrics.py` now pass. I only ran that file after the change, so the rest of the suite is unchecked.
+
+**Cleanup**
+- I removed the unused `import os`.
+- I moved `_safe_div` to the top. It was dead code before, and now all four metrics use it for their zero-denominator cases.
+- I simplified `mape` and `mae`, and added a docstring to `mae`.
+
+**Bug fixes that change behavior**
+- Three of the metrics didn't match their own docstrings, so I fixed them. This goes a bit beyond tidying, and it turned three failing tests green.
+  - **`wape`:** it raised `ZeroDivisionError` when total actuals were zero. It now returns NaN.
+  - **`mape`:** it counted zero-actual weeks as 0.0 error instead of excluding them, which pulled the average down. It now excludes them.
+  - **`bias`:** the sign was flipped (it computed actual − forecast). It now computes forecast − actual, so over-forecasting is positive as documented.
+
+**Not touched:** the full suite still had 8 failures when I started, and 5 of them are outside metrics. They are in `baseline`, `features`, `loader`, `promo` and `report`. If you meant "metrics" more broadly, I can look at those next. I haven't committed anything.

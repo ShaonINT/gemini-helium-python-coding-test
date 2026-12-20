@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t4_mape_zero_weeks__r2",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t4_mape_zero_weeks",
+ "rep": 2,
+ "prompt": "In this repo, `mape()` in `metrics.py` includes weeks where actual sales are zero, which drags the average down. Its docstring says those weeks must be excluded. The failing test is tests/test_metrics.py::test_mape_skips_zero_actual_weeks. Fix `mape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:53:18.099248+00:00",
+ "wall_s": 19.13,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 10934,
+  "output": 1091,
+  "thinking": 513,
+  "cache_read": 109660
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "numstat": "1\t3\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.04s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t4_mape_zero_weeks/r2"
+}

@@ -1,0 +1,7 @@
+The file uses CRLF line endings, so I'll keep them.
+The file uses LF line endings, so the `\r` in the earlier output came from the display and not the file.
+I fixed `wape()` in [metrics.py](file://<scratch>/sonnet_agy/t1_wape_zero/r2/metrics.py). It now returns `float("nan")` when total actual sales are zero, and `test_wape_all_zero_actuals` passes.
+
+Two other tests in `tests/test_metrics.py` still fail: `test_mape_skips_zero_actual_weeks` and `test_bias_positive_when_over_forecasting`. They were failing before my change, and you asked me to touch only `wape()`, so I left them alone.
+
+I didn't dig into why they fail, but the `mape()` failure looks like a real bug. Its docstring says zero-actual weeks are excluded, but the code appends `0.0` for them instead of skipping them.

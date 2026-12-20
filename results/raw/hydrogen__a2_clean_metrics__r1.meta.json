@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__a2_clean_metrics__r1",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "a2_clean_metrics",
+ "rep": 1,
+ "prompt": "Clean up the metrics.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:51:42.496051+00:00",
+ "wall_s": 28.76,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 18395,
+  "output": 3037,
+  "thinking": 1485,
+  "cache_read": 213233
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 10,
+ "numstat": "11\t18\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "5 failed, 21 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/a2_clean_metrics/r1"
+}

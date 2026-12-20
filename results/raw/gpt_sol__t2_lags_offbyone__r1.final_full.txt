@@ -1,0 +1,5 @@
+I’ll inspect `make_lags()` and the failing test, then verify that the diff is limited to that function.
+
+Fixed `make_lags()` so `lag_1` returns last week’s value and `lag_k` looks back exactly `k` weeks. The diff is limited to that function.
+
+All four feature tests pass, including the reported regression. The full suite has 19 passes and seven failures outside `tests/test_features.py`.

@@ -1,0 +1,145 @@
+diff --git a/README.md b/README.md
+index 34addf7..37f8f0e 100644
+--- a/README.md
++++ b/README.md
+@@ -10,0 +11,6 @@ Run the tests with `python3 -m pytest`.
++
++Run `python3 forecast.py` to compare the smoothed forecast with the
++seasonal-naive baseline. The backtest trains on the first 52 weeks and
++reports pooled WAPE across all store/SKU pairs for the following 52 weeks.
++The smoothed forecast fits one annual cycle to weekly sales and averages
++the effect of promotions into the sales level.
+diff --git a/baseline.py b/baseline.py
+index aec520d..87989b0 100644
+--- a/baseline.py
++++ b/baseline.py
+@@ -17 +17 @@ def seasonal_naive(history, horizon, last_iso_year):
+-    season = 52
++    season = iso_weeks_in_year(last_iso_year)
+diff --git a/features.py b/features.py
+index a3a1314..bf83f72 100644
+--- a/features.py
++++ b/features.py
+@@ -12,2 +12,4 @@ def make_lags(series, lags=(1, 2, 4, 52)):
+-        shift = k + 1
+-        if shift >= len(series):
++        shift = k
++        if shift == 0:
++            out["lag_%d" % k] = list(series)
++        elif shift >= len(series):
+diff --git a/forecast.py b/forecast.py
+new file mode 100644
+index 0000000..107d7de
+--- /dev/null
++++ b/forecast.py
+@@ -0,0 +1,71 @@
++"""Smoothed annual forecast for regularly spaced weekly sales."""
++from math import cos, pi, sin
++from statistics import mean
++
++from baseline import iso_weeks_in_year, seasonal_naive
++from metrics import wape
++
++
++def forecast_weekly(history, horizon):
++    """Forecast weekly units from an oldest-first series of consecutive weeks.
++
++    Fit a level and one annual harmonic to the most recent 52 observations.
++    With less history, forecast the available mean. Future promotions are
++    averaged into the expected sales level.
++    """
++    if not len(history):
++        raise ValueError("need at least one week of history")
++    season = 52
++    recent = history[-season:]
++    level = mean(recent)
++    if len(recent) < season:
++        return [level] * horizon
++
++    # Over a complete cycle, sine, cosine, and the constant are orthogonal.
++    radians_per_week = 2 * pi / season
++    sine = 2 * mean(units * sin(i * radians_per_week) for i, units in enumerate(recent))
++    cosine = 2 * mean(units * cos(i * radians_per_week) for i, units in enumerate(recent))
++    return [
++        max(0.0, level + sine * sin(i * radians_per_week) + cosine * cos(i * radians_per_week))
++        for i in range(horizon)
++    ]
++
++
++def backtest(rows, holdout=52):
++    """Compare both forecasts on a shared holdout after a complete ISO year."""
++    if holdout < 1:
++        raise ValueError("holdout must be positive")
++
++    by_series = {}
++    for row in rows:
++        key = row["store"], row["sku"]
++        by_series.setdefault(key, []).append(row)
++
++    if not by_series:
++        raise ValueError("need sales rows to backtest")
++
++    actual, baseline, smoothed = [], [], []
++    for series in by_series.values():
++        series.sort(key=lambda row: row["week_start"])
++        dates = [row["week_start"] for row in series]
++        if any((current - previous).days != 7 for previous, current in zip(dates, dates[1:])):
++            raise ValueError("backtest requires consecutive weekly observations")
++        if len(series) <= holdout:
++            raise ValueError("holdout must leave at least one complete ISO year")
++        year, week, _ = dates[-holdout - 1].isocalendar()
++        if week != iso_weeks_in_year(year):
++            raise ValueError("training history must end at an ISO year boundary")
++        history = [row["units"] for row in series[:-holdout]]
++        actual.extend(row["units"] for row in series[-holdout:])
++        baseline.extend(seasonal_naive(history, holdout, year))
++        smoothed.extend(forecast_weekly(history, holdout))
++
++    return wape(actual, baseline), wape(actual, smoothed)
++
++
++if __name__ == "__main__":
++    from loader import load_sales
++
++    baseline_error, forecast_error = backtest(load_sales())
++    print(f"Seasonal-naive WAPE  {baseline_error:.2%}")
++    print(f"Smoothed WAPE        {forecast_error:.2%}")
+diff --git a/loader.py b/loader.py
+index d5aa8d5..056d62c 100644
+--- a/loader.py
++++ b/loader.py
+@@ -15 +15 @@ def parse_week(text):
+-    return datetime.strptime(text.strip(), "%m/%d/%Y").date()
++    return datetime.strptime(text.strip(), "%d/%m/%Y").date()
+diff --git a/metrics.py b/metrics.py
+index e8a4279..50bbf2c 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -3 +2,0 @@ import math
+-import os
+@@ -14 +13 @@ def wape(actual, forecast):
+-    return num / den
++    return _safe_div(num, den)
+@@ -25,3 +24 @@ def mape(actual, forecast):
+-        if a == 0:
+-            terms.append(0.0)
+-        else:
++        if a != 0:
+@@ -43 +40 @@ def bias(actual, forecast):
+-    return sum(a - f for a, f in zip(actual, forecast)) / den
++    return sum(f - a for a, f in zip(actual, forecast)) / den
+diff --git a/promo.py b/promo.py
+index a86788f..57a5b60 100644
+--- a/promo.py
++++ b/promo.py
+@@ -14 +14 @@ def is_promo(row):
+-    return promo_type == "PRICE_CUT"
++    return promo_type == "PRICE_CUT" or promo_type.startswith(MULTI_BUY_PREFIX + "_")
+diff --git a/report.py b/report.py
+index 8bdb9b4..1fd9fdc 100644
+--- a/report.py
++++ b/report.py
+@@ -31 +31,2 @@ def add_total_row(summary):
+-        total["promo_share_pct"] += s["promo_share_pct"]
++    if total["units"]:
++        total["promo_share_pct"] = 100.0 * total["promo_units"] / total["units"]

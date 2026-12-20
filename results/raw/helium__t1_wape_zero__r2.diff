@@ -1,0 +1,7 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..71c409a 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -13,0 +14,2 @@ def wape(actual, forecast):
++    if den == 0:
++        return float("nan")

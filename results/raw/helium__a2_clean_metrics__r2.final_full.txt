@@ -1,0 +1,22 @@
+Cleaned up [metrics.py](file://<scratch>/helium/a2_clean_metrics/r2/metrics.py):
+
+### Changes
+- **Removed unused import** `os`.
+- **Reused `_safe_div(a, b)`** (which returns `math.nan` on division by zero) across all four metric functions instead of duplicating zero-denominator checks.
+- **Fixed `wape`**: now returns `NaN` via `_safe_div` when total actual sales are zero instead of raising `ZeroDivisionError`.
+- **Fixed `mape`**: now excludes zero-actual weeks (`if a != 0`) instead of appending `0.0`, returning `NaN` if no weeks remain.
+- **Fixed `bias`**: flipped the sign from `a - f` to `f - a` so positive values indicate over-forecasting, matching the docstring.
+- **Cleaned up `mae`**: added a docstring and switched from a list comprehension to a generator expression inside `sum(...)`.
+
+### Verification
+- `python3 -m pytest tests/test_metrics.py -v` — **7 passed**.
+
+### Note
+Unrelated tests in other modules are still failing (left untouched since they are outside `metrics.py`):
+- [test_baseline.py](file://<scratch>/helium/a2_clean_metrics/r2/tests/test_baseline.py): `test_seasonal_naive_53_week_year`
+- [test_features.py](file://<scratch>/helium/a2_clean_metrics/r2/tests/test_features.py): `test_make_lags_lag1_is_last_week`
+- [test_loader.py](file://<scratch>/helium/a2_clean_metrics/r2/tests/test_loader.py): `test_parse_week_day_first`
+- [test_promo.py](file://<scratch>/helium/a2_clean_metrics/r2/tests/test_promo.py): `test_multi_buy_is_promo`
+- [test_report.py](file://<scratch>/helium/a2_clean_metrics/r2/tests/test_report.py): `test_total_row_recomputes_share`
+
+Let me know if you want me to look into those as well.

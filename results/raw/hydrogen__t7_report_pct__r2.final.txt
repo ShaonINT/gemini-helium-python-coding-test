@@ -1,0 +1,5 @@
+Fixed `add_total_row()` in [report.py](file://<scratch>/hydrogen/t7_report_pct/r2/report.py#L21-L32) to compute `promo_share_pct` from the summed totals (`100.0 * total["promo_units"] / total["units"] if total["units"] else 0.0`) instead of summing per-store `promo_share_pct` values.
+
+### Verification
+- `pytest tests/test_report.py`: 3 passed (`test_store_rows`, `test_total_row_recomputes_share`, `test_format_table_has_header`).
+- No other files were modified (`git diff` only touches `add_total_row()` in [report.py](file://<scratch>/hydrogen/t7_report_pct/r2/report.py#L31)).

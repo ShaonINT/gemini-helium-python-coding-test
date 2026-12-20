@@ -1,0 +1,5 @@
+I’ll inspect `mape()` and the failing test, then verify the fix with a targeted test run.
+
+Updated only [`mape()`](metrics.py:17) to exclude weeks with zero actual sales from the average. It returns `NaN` when no weeks qualify.
+
+Both MAPE tests pass. The broader metrics test run still has two unrelated failures in `wape()` and `bias()`.

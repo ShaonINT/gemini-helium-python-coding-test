@@ -1,0 +1,12 @@
+I fixed `wape()` in `metrics.py`. It now returns `float("nan")` when total actual sales are zero, instead of raising `ZeroDivisionError`. I added a guard before the division:
+
+```python
+if den == 0:
+    return float("nan")
+```
+
+`test_wape_all_zero_actuals` now passes. Two other tests in `tests/test_metrics.py` still fail:
+- `test_mape_skips_zero_actual_weeks`: `mape()` appends 0.0 for zero-actual weeks instead of skipping them.
+- `test_bias_positive_when_over_forecasting`: `bias()` returns -0.15 where the test expects a positive value, which looks like a sign error.
+
+I left both alone, since you asked me to change `wape()` only.

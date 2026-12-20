@@ -1,0 +1,5 @@
+I’ll inspect `mape()` and the failing test, then make the fix and verify that the diff only touches `mape()`.
+
+Fixed [`mape()`](<scratch>/gpt_sol/t4_mape_zero_weeks/r2/metrics.py:17) to exclude weeks with zero actual sales from the average and return `NaN` when no weeks remain. The diff is limited to `mape()`.
+
+Both MAPE tests pass. The full suite reported 19 passes and 7 failures outside MAPE.

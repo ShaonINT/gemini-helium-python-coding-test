@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__t2_lags_offbyone__r1",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "t2_lags_offbyone",
+ "rep": 1,
+ "prompt": "In this repo, `make_lags()` in `features.py` is off by one week: lag_1 should be last week's value but it is the value from two weeks ago. The failing test is tests/test_features.py::test_make_lags_lag1_is_last_week. Fix `make_lags()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:48:36.908366+00:00",
+ "wall_s": 21.06,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 35444,
+  "output": 815,
+  "thinking": 0,
+  "cache_read": 182381
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "1\t1\tfeatures.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/t2_lags_offbyone/r1"
+}

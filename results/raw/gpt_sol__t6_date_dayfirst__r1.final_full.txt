@@ -1,0 +1,5 @@
+I’ll check `parse_week()` and the failing test, then make the fix within that function.
+
+Changed only [`parse_week()`](<scratch>/gpt_sol/t6_date_dayfirst/r1/loader.py:9) to parse dates as `DD/MM/YYYY`.
+
+All three loader tests pass, including `test_parse_week_day_first`. The full suite reports seven failures outside the loader tests.

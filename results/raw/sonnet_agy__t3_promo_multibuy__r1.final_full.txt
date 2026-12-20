@@ -1,0 +1,6 @@
+File uses CRLF; edit preserving the line.
+I fixed `is_promo()` in [promo.py](file://<scratch>/sonnet_agy/t3_promo_multibuy/r1/promo.py). It now returns true for `PRICE_CUT` and for any `promo_type` that starts with `MULTI_BUY`. The match is case-insensitive, because the value is already uppercased before the check. The edit changes one line and nothing else in the repo.
+
+`tests/test_promo.py` now passes, including `test_multi_buy_is_promo`.
+
+The full suite still has 7 failures. I saw four of them: three in `tests/test_metrics.py` and one in `tests/test_report.py`. I didn't investigate them or touch them, since you asked for `is_promo()` only.

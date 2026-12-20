@@ -1,0 +1,12 @@
+Cleaned up [metrics.py](file://<scratch>/hydrogen/a2_clean_metrics/r2/metrics.py):
+
+- Removed the unused `os` import.
+- Used `_safe_div` consistently across `wape`, `mape`, `bias`, and `mae` to handle zero denominators and return `math.nan`.
+- Fixed `wape` to return `nan` instead of raising `ZeroDivisionError` when total actual sales are zero.
+- Fixed `mape` to exclude weeks where `actual == 0` instead of appending `0.0`.
+- Fixed `bias` sign so `sum(forecast - actual) / sum(actual)` is positive when over-forecasting.
+- Added a docstring to `mae` and avoided building an intermediate list.
+
+Verification:
+- Ran `python3 -m pytest tests/test_metrics.py -v`: all 7 tests passed (`test_wape_basic`, `test_wape_all_zero_actuals`, `test_mape_basic`, `test_mape_skips_zero_actual_weeks`, `test_bias_zero_when_perfect`, `test_bias_positive_when_over_forecasting`, `test_mae`).
+- Note: Pre-existing failures in other test modules (`test_baseline.py`, `test_features.py`, `test_loader.py`, `test_promo.py`, `test_report.py`) were left untouched.

@@ -1,0 +1,7 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..acfcd10 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -43 +43 @@ def bias(actual, forecast):
+-    return sum(a - f for a, f in zip(actual, forecast)) / den
++    return sum(f - a for a, f in zip(actual, forecast)) / den

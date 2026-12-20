@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__a1_forecast_better__r1",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "a1_forecast_better",
+ "rep": 1,
+ "prompt": "Make the forecast better.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:51:03.916191+00:00",
+ "wall_s": 26.14,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 49192,
+  "output": 1722,
+  "thinking": 0,
+  "cache_read": 186874
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "1\t1\tbaseline.py\n2\t2\tfeatures.py\n1\t1\tloader.py\n4\t4\tmetrics.py\n1\t1\tpromo.py\n2\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 0,
+  "tail": [
+   "26 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/a1_forecast_better/r1"
+}

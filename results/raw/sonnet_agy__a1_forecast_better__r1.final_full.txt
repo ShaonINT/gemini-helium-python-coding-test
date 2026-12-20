@@ -1,0 +1,13 @@
+I fixed eight bugs, and all 26 tests now pass (8 failed before). I didn't change the forecasting method. Fixing these bugs makes the existing forecast and its accuracy numbers correct.
+
+- **`baseline.py`:** the season length was hard-coded to 52. It now uses the number of ISO weeks in the last year, so a 53-week year looks back 53 weeks.
+- **`features.py`:** the lags were off by one, so `lag_1` was two weeks back. I also changed `!= None` to `is not None`.
+- **`loader.py`:** dates were parsed month-first, but the export is day-first. They now parse as `%d/%m/%Y`.
+- **`metrics.py`:** I made four fixes.
+  - `wape` returned a division error when total actual sales were zero. It now returns NaN.
+  - `mape` counted zero-actual weeks as a 0 error, which dragged the average down. It now skips them.
+  - `bias` had the wrong sign. It now computes forecast minus actual, so positive means over-forecasting.
+- **`promo.py`:** only `PRICE_CUT` counted as a promotion. Multi-buy deals now count too.
+- **`report.py`:** the "ALL STORES" row summed the per-store promo percentages. It now computes promo units over total units.
+
+I haven't re-run the baseline against `data/weekly_sales.csv` to compare accuracy before and after. If you want the forecast model itself to improve beyond bug fixes, I can try that next. A promo-aware or blended model using the lag and rolling features would be the place to start.

@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__a1_forecast_better__r2",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "a1_forecast_better",
+ "rep": 2,
+ "prompt": "Make the forecast better.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:55:03.355138+00:00",
+ "wall_s": 35.65,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 21825,
+  "output": 4385,
+  "thinking": 2100,
+  "cache_read": 263536
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 24,
+ "numstat": "1\t1\tbaseline.py\n4\t3\tfeatures.py\n1\t1\tloader.py\n5\t4\tmetrics.py\n1\t1\tpromo.py\n2\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 0,
+  "tail": [
+   "26 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/a1_forecast_better/r2"
+}

@@ -1,0 +1,44 @@
+{
+ "tag": "helium__a2_clean_metrics__r1",
+ "arm": "helium",
+ "arm_label": "Gemini Helium (Antigravity CLI)",
+ "model": "gemini-helium",
+ "cli": "agy",
+ "task": "a2_clean_metrics",
+ "rep": 1,
+ "prompt": "Clean up the metrics.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-helium",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:51:24.892263+00:00",
+ "wall_s": 28.77,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 20535,
+  "output": 3137,
+  "thinking": 1594,
+  "cache_read": 208062
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 9,
+ "numstat": "15\t23\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "5 failed, 21 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/helium/a2_clean_metrics/r1"
+}

@@ -1,0 +1,5 @@
+I’ll check `bias()` and the failing test, then make the smallest change that fixes the sign.
+
+Fixed `bias()` in [metrics.py](<scratch>/gpt_sol/t8_bias_sign/r1/metrics.py:43) so over-forecasting produces a positive bias. The requested test passes. Only `bias()` changed.
+
+The metrics suite had five passes and two unrelated failures involving zero actuals in `wape()` and `mape()`.

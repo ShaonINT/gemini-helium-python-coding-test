@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t7_report_pct__r2",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t7_report_pct",
+ "rep": 2,
+ "prompt": "In this repo, `add_total_row()` in `report.py` sums the per-store promo_share_pct values for the ALL STORES row instead of recomputing the share from the totals. The failing test is tests/test_report.py::test_total_row_recomputes_share. Fix `add_total_row()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:54:21.474928+00:00",
+ "wall_s": 20.87,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 11893,
+  "output": 1210,
+  "thinking": 589,
+  "cache_read": 144665
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "numstat": "1\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t7_report_pct/r2"
+}

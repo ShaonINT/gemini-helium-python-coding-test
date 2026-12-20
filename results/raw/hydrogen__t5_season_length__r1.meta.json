@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t5_season_length__r1",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t5_season_length",
+ "rep": 1,
+ "prompt": "In this repo, `seasonal_naive()` in `baseline.py` always uses a 52-week season, so it is wrong after a 53-week ISO year. The failing test is tests/test_baseline.py::test_seasonal_naive_53_week_year. Fix `seasonal_naive()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:49:34.660776+00:00",
+ "wall_s": 22.58,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 15470,
+  "output": 1120,
+  "thinking": 504,
+  "cache_read": 169903
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 8,
+ "numstat": "1\t1\tbaseline.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t5_season_length/r1"
+}

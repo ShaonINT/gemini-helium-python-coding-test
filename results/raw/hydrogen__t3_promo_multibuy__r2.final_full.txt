@@ -1,0 +1,5 @@
+Updated `is_promo()` in [promo.py](file://<scratch>/hydrogen/t3_promo_multibuy/r2/promo.py#L6-L14) to also return `True` when `promo_type` starts with `MULTI_BUY_PREFIX` (`"MULTI_BUY"`).
+
+### Verification
+- `pytest tests/test_promo.py`: all 4 tests passed (including `test_multi_buy_is_promo`).
+- `pytest`: 19 passed, 7 failed in unrelated test files (`tests/test_baseline.py`, `tests/test_features.py`, `tests/test_loader.py`, `tests/test_metrics.py`, `tests/test_report.py`), left untouched per instructions.

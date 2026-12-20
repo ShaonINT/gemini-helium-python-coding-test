@@ -1,0 +1,17 @@
+I fixed eight bugs, and all 26 tests pass. I read "better" as correctness, so I made no model changes and ran no accuracy comparison.
+
+- **`loader.py`:** `parse_week` read dates month-first, but the export is day-first. It now uses `%d/%m/%Y`.
+- **`features.py`:**
+  - `make_lags` shifted each lag one week too far, so `lag_1` was two weeks back. It now shifts by `k`.
+  - I changed `!= None` to `is not None`.
+- **`baseline.py`:** The season length was hard-coded to 52. It now uses `iso_weeks_in_year(last_iso_year)`, so a 53-week year looks back 53 weeks.
+- **`metrics.py`:**
+  - `bias` had its sign flipped. Positive now means over-forecasting, as documented.
+  - `mape` counted zero-actual weeks as a 0% error instead of excluding them, which understated the error.
+  - `wape` raised a divide-by-zero error when total actuals were zero. It now returns `nan`.
+- **`promo.py`:** `is_promo` only recognised `PRICE_CUT`. It now also counts any `MULTI_BUY*` type.
+- **`report.py`:** The "ALL STORES" promo share added up the per-store percentages. It is now total promo units divided by total units.
+
+I left `parse_units` treating a blank as 0. A test asserts that behaviour, so I treated it as intended. Blanks are really "store did not report", though, and counting them as zero sales will pull forecasts down. There are none in the current data. Say so if you'd rather they load as missing.
+
+I haven't committed anything.

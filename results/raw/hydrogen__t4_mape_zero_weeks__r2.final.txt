@@ -1,0 +1,3 @@
+Fixed `mape()` in [metrics.py](file://<scratch>/hydrogen/t4_mape_zero_weeks/r2/metrics.py#L16-L28) to skip weeks where `a == 0` instead of appending `0.0`.
+
+Verified with `pytest tests/test_metrics.py::test_mape_skips_zero_actual_weeks tests/test_metrics.py::test_mape_basic` (2 passed). No other code was changed.

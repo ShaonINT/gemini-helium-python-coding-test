@@ -1,0 +1,44 @@
+{
+ "tag": "helium__t3_promo_multibuy__r1",
+ "arm": "helium",
+ "arm_label": "Gemini Helium (Antigravity CLI)",
+ "model": "gemini-helium",
+ "cli": "agy",
+ "task": "t3_promo_multibuy",
+ "rep": 1,
+ "prompt": "In this repo, `is_promo()` in `promo.py` ignores multi-buy rows (promo_type values starting with MULTI_BUY), so they are not counted as promotions. The failing test is tests/test_promo.py::test_multi_buy_is_promo. Fix `is_promo()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-helium",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:48:46.651330+00:00",
+ "wall_s": 19.47,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 9621,
+  "output": 610,
+  "thinking": 262,
+  "cache_read": 104892
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 4,
+ "numstat": "1\t1\tpromo.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.05s"
+  ]
+ },
+ "run_dir": "runs/helium/t3_promo_multibuy/r1"
+}

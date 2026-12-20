@@ -1,0 +1,44 @@
+{
+ "tag": "sonnet_agy__t8_bias_sign__r1",
+ "arm": "sonnet_agy",
+ "arm_label": "Claude Sonnet 5.5 (Antigravity CLI)",
+ "model": "claude-sonnet-5-5",
+ "cli": "agy",
+ "task": "t8_bias_sign",
+ "rep": 1,
+ "prompt": "In this repo, `bias()` in `metrics.py` has its sign flipped: over-forecasting should give a positive bias, as the docstring says. The failing test is tests/test_metrics.py::test_bias_positive_when_over_forecasting. Fix `bias()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:50:44.860169+00:00",
+ "wall_s": 18.45,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 33672,
+  "output": 770,
+  "thinking": 0,
+  "cache_read": 137829
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 3,
+ "numstat": "1\t1\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_agy/t8_bias_sign/r1"
+}

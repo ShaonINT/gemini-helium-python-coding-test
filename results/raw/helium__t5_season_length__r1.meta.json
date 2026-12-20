@@ -1,0 +1,44 @@
+{
+ "tag": "helium__t5_season_length__r1",
+ "arm": "helium",
+ "arm_label": "Gemini Helium (Antigravity CLI)",
+ "model": "gemini-helium",
+ "cli": "agy",
+ "task": "t5_season_length",
+ "rep": 1,
+ "prompt": "In this repo, `seasonal_naive()` in `baseline.py` always uses a 52-week season, so it is wrong after a 53-week ISO year. The failing test is tests/test_baseline.py::test_seasonal_naive_53_week_year. Fix `seasonal_naive()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-helium",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:49:27.056961+00:00",
+ "wall_s": 24.44,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 40876,
+  "output": 973,
+  "thinking": 400,
+  "cache_read": 139498
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "numstat": "1\t1\tbaseline.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/helium/t5_season_length/r1"
+}

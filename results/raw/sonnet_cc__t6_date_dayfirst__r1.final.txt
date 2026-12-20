@@ -1,0 +1,3 @@
+I fixed `parse_week()` in `loader.py`. It now parses dates as day-first, with the format string changed from `"%m/%d/%Y"` to `"%d/%m/%Y"`. Nothing else in the repo changed.
+
+I ran `tests/test_loader.py`, and all 3 tests pass, including `test_parse_week_day_first`. I didn't run the rest of the test suite.

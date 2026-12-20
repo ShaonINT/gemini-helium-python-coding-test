@@ -1,0 +1,1 @@
+Updated only [`seasonal_naive()`](<scratch>/gpt_sol/t5_season_length/r2/baseline.py:10) to derive the season length from `last_iso_year`. All five baseline tests passed, including the 53-week regression test.

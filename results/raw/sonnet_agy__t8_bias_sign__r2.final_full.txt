@@ -1,0 +1,10 @@
+The file uses CRLF line endings, so I'll preserve them with a targeted sed.
+I fixed `bias()` in `metrics.py`. It now computes `sum(f - a ...) / den`, so over-forecasting gives a positive bias. The change is one line, and I kept the file's CRLF line endings. `git diff --stat` shows only `metrics.py` changed.
+
+`test_bias_positive_when_over_forecasting` no longer shows up in the failures. I only looked at the tail of the pytest output, so I didn't see it listed as passing. The run was 5 passed and 2 failed.
+
+The two failures are in other functions:
+- `test_wape_all_zero_actuals` fails with a `ZeroDivisionError`.
+- `test_mape_skips_zero_actual_weeks` fails on an assertion.
+
+I didn't touch either, since you asked for `bias()` only.

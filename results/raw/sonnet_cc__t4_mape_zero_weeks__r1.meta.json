@@ -1,0 +1,55 @@
+{
+ "tag": "sonnet_cc__t4_mape_zero_weeks__r1",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "t4_mape_zero_weeks",
+ "rep": 1,
+ "prompt": "In this repo, `mape()` in `metrics.py` includes weeks where actual sales are zero, which drags the average down. Its docstring says those weeks must be excluded. The failing test is tests/test_metrics.py::test_mape_skips_zero_actual_weeks. Fix `mape()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:48:38.086643+00:00",
+ "wall_s": 9.13,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6890,
+  "output": 702,
+  "thinking": 0,
+  "cache_read": 154392
+ },
+ "cost_usd_reported": 0.0500032,
+ "permission_denials": [],
+ "n_tool_calls": 4,
+ "numstat": "2\t3\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.04s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/t4_mape_zero_weeks/r1"
+}

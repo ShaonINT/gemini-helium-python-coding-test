@@ -1,0 +1,60 @@
+diff --git a/baseline.py b/baseline.py
+index aec520d..87989b0 100644
+--- a/baseline.py
++++ b/baseline.py
+@@ -17 +17 @@ def seasonal_naive(history, horizon, last_iso_year):
+-    season = 52
++    season = iso_weeks_in_year(last_iso_year)
+diff --git a/features.py b/features.py
+index a3a1314..60f9a03 100644
+--- a/features.py
++++ b/features.py
+@@ -12 +12 @@ def make_lags(series, lags=(1, 2, 4, 52)):
+-        shift = k + 1
++        shift = k
+diff --git a/loader.py b/loader.py
+index d5aa8d5..056d62c 100644
+--- a/loader.py
++++ b/loader.py
+@@ -15 +15 @@ def parse_week(text):
+-    return datetime.strptime(text.strip(), "%m/%d/%Y").date()
++    return datetime.strptime(text.strip(), "%d/%m/%Y").date()
+diff --git a/metrics.py b/metrics.py
+index e8a4279..27b21ae 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -3 +2,0 @@ import math
+-import os
+@@ -14 +13 @@ def wape(actual, forecast):
+-    return num / den
++    return _safe_div(num, den)
+@@ -23,9 +22,2 @@ def mape(actual, forecast):
+-    terms = []
+-    for a, f in zip(actual, forecast):
+-        if a == 0:
+-            terms.append(0.0)
+-        else:
+-            terms.append(abs(a - f) / abs(a))
+-    if len(terms) == 0:
+-        return float("nan")
+-    return sum(terms) / len(terms)
++    terms = [abs(a - f) / abs(a) for a, f in zip(actual, forecast) if a != 0]
++    return _safe_div(sum(terms), len(terms))
+@@ -43 +35 @@ def bias(actual, forecast):
+-    return sum(a - f for a, f in zip(actual, forecast)) / den
++    return sum(f - a for a, f in zip(actual, forecast)) / den
+diff --git a/promo.py b/promo.py
+index a86788f..57a5b60 100644
+--- a/promo.py
++++ b/promo.py
+@@ -14 +14 @@ def is_promo(row):
+-    return promo_type == "PRICE_CUT"
++    return promo_type == "PRICE_CUT" or promo_type.startswith(MULTI_BUY_PREFIX + "_")
+diff --git a/report.py b/report.py
+index 8bdb9b4..1fd9fdc 100644
+--- a/report.py
++++ b/report.py
+@@ -31 +31,2 @@ def add_total_row(summary):
+-        total["promo_share_pct"] += s["promo_share_pct"]
++    if total["units"]:
++        total["promo_share_pct"] = 100.0 * total["promo_units"] / total["units"]

@@ -1,0 +1,5 @@
+Fixed `make_lags()` in [features.py](file://<scratch>/hydrogen/t2_lags_offbyone/r2/features.py#L4-L17) by changing `shift = k + 1` to `shift = k` so `lag_k` shifts by `k` weeks instead of `k + 1` weeks. No other files or functions were modified.
+
+**Verification:**
+- `pytest tests/test_features.py`: 4 passed (including `test_make_lags_lag1_is_last_week`).
+- `pytest`: 19 passed, 7 failed (the 7 failures are in unrelated test modules: `test_baseline.py`, `test_loader.py`, `test_metrics.py`, `test_promo.py`, and `test_report.py`).

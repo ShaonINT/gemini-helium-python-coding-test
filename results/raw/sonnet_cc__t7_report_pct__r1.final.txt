@@ -1,0 +1,3 @@
+I fixed `add_total_row()` in `report.py`. The ALL STORES row now computes `promo_share_pct` as `100.0 * total promo_units / total units`. It no longer adds up the per-store percentages. If total units is 0, the share stays at 0.0, so there's no division by zero.
+
+All 3 tests in `tests/test_report.py` pass, including `test_total_row_recomputes_share`. I didn't change anything else in the repo.

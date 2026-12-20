@@ -1,0 +1,5 @@
+I’ll inspect `add_total_row()` and the failing test, then make and verify a change within that function.
+
+Updated only `add_total_row()` in [report.py](<scratch>/gpt_sol/t7_report_pct/r2/report.py:21). The `ALL STORES` row now computes `promo_share_pct` as `100 × total promo units ÷ total units` and uses `0.0` when total units are zero.
+
+All three tests in `tests/test_report.py` passed.

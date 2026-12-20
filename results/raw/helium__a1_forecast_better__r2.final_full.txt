@@ -1,0 +1,26 @@
+I fixed the 8 bugs across the forecasting pipeline so all tests now pass and the summary report runs cleanly:
+
+- [loader.py](file://<scratch>/helium/a1_forecast_better/r2/loader.py#L15): Changed `parse_week` format from `%m/%d/%Y` to `%d/%m/%Y` to match the day-first CSV export.
+- [promo.py](file://<scratch>/helium/a1_forecast_better/r2/promo.py#L13-L14): Updated `is_promo` to include `MULTI_BUY*` promo types in addition to `PRICE_CUT`.
+- [features.py](file://<scratch>/helium/a1_forecast_better/r2/features.py#L11-L13): Fixed `make_lags` off-by-one shift (`shift = k` instead of `k + 1`).
+- [baseline.py](file://<scratch>/helium/a1_forecast_better/r2/baseline.py#L17): Used `iso_weeks_in_year(last_iso_year)` in `seasonal_naive` instead of hardcoding `52` (fixes 53-week ISO years like 2026).
+- [metrics.py](file://<scratch>/helium/a1_forecast_better/r2/metrics.py#L12-L44):
+  - `wape`: Return `float("nan")` when total actual sales are zero instead of raising `ZeroDivisionError`.
+  - `mape`: Skip zero-actual weeks instead of appending `0.0`.
+  - `bias`: Fixed sign to `sum(f - a) / den` so positive values mean over-forecasting.
+- [report.py](file://<scratch>/helium/a1_forecast_better/r2/report.py#L28-L35): Recomputed `promo_share_pct` in `add_total_row` from combined `promo_units / units * 100` instead of summing store percentages.
+
+### Verification
+- `python3 -m pytest`: **26 passed in 0.02s** (was 8 failed, 18 passed).
+- `python3 report.py`:
+  ```text
+  store                units  promo_units   promo%
+  Fenwick Cross       160495        47702    29.7%
+  Harbourside         125499        35090    28.0%
+  Kestrel Park        192880        50820    26.3%
+  Millbrook           157462        43705    27.8%
+  Oakhaven            206978        60114    29.0%
+  ALL STORES          843314       237431    28.2%
+  ```
+
+If you'd also like to go beyond bug fixes and add a stronger forecasting model (e.g., promo-aware seasonal/regression model benchmarked against `seasonal_naive` on a chronological holdout), let me know and I can build and evaluate that next.

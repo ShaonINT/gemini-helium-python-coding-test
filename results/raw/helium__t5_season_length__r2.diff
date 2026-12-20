@@ -1,0 +1,7 @@
+diff --git a/baseline.py b/baseline.py
+index aec520d..87989b0 100644
+--- a/baseline.py
++++ b/baseline.py
+@@ -17 +17 @@ def seasonal_naive(history, horizon, last_iso_year):
+-    season = 52
++    season = iso_weeks_in_year(last_iso_year)

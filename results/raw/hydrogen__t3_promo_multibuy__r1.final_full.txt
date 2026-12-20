@@ -1,0 +1,7 @@
+Updated `is_promo()` in [promo.py](file://<scratch>/hydrogen/t3_promo_multibuy/r1/promo.py#L6-L14) to also return `True` when `promo_type` starts with `MULTI_BUY_PREFIX` (`"MULTI_BUY"`):
+
+```python
+return promo_type == "PRICE_CUT" or promo_type.startswith(MULTI_BUY_PREFIX)
+```
+
+Verified with `pytest tests/test_promo.py`: all 4 tests in [test_promo.py](file://<scratch>/hydrogen/t3_promo_multibuy/r1/tests/test_promo.py) passed, and `git status --short` shows only `promo.py` modified.

@@ -1,0 +1,5 @@
+I’ll inspect `seasonal_naive()` and the failing test, then verify the fix is confined to that function.
+
+Fixed [`seasonal_naive()`](<scratch>/gpt_sol/t5_season_length/r1/baseline.py:17) to use the actual number of weeks in `last_iso_year`. The change is confined to one line in that function.
+
+All five baseline tests pass, including `test_seasonal_naive_53_week_year`. The full suite reports 19 passed and seven failures outside the baseline tests.

@@ -1,0 +1,15 @@
+I found and fixed eight bugs in the forecast code. All 26 tests pass. I didn't run `report.py` against the real data.
+
+- **`baseline.py`:** the season length was hard-coded to 52, so 53-week ISO years were looked up a week off. It now uses `iso_weeks_in_year(last_iso_year)`.
+- **`features.py`:** every lag was shifted one week too far (`k+1` instead of `k`), so `lag_1` was actually two weeks back. I also changed `!= None` to `is not None`.
+- **`loader.py`:** dates were parsed month-first (`%m/%d/%Y`) although the export is day-first. I changed the format to `%d/%m/%Y`.
+- **`metrics.py`:**
+  - `wape` divided by zero when total actuals were zero. It now returns NaN, as its docstring says.
+  - `mape` counted zero-actual weeks as a 0 error instead of excluding them. That pulled the average down.
+  - `bias` had its sign flipped. It is now `forecast - actual`, so positive means over-forecasting.
+- **`promo.py`:** `is_promo` only recognised `PRICE_CUT`, so multi-buy deals were ignored. It now counts anything starting with `MULTI_BUY`.
+- **`report.py`:** the "ALL STORES" promo share was a sum of the per-store percentages. It is now total promo units divided by total units.
+
+I left one thing alone. `loader.parse_units` turns a blank units value into 0, and the data comment says blanks mean a store didn't report. Zero sales and no report are different, so this could understate demand and skew metrics. If you want, I can treat blanks as missing instead (None, skipped downstream). That changes the data contract, so I didn't do it unasked.
+
+I haven't committed anything.

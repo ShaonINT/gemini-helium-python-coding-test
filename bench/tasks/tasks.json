@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "4f3563fb8e14bca29c8d895d83f93872d4a29a8f",
+  "tasks": [
+    {
+      "id": "t1_wape_zero",
+      "kind": "scoped",
+      "file": "metrics.py",
+      "function": "wape",
+      "target_test": "tests/test_metrics.py::test_wape_all_zero_actuals",
+      "prompt": "In this repo, `wape()` in `metrics.py` raises ZeroDivisionError when total actual sales are zero. Its docstring says it should return float(\"nan\") in that case. The failing test is tests/test_metrics.py::test_wape_all_zero_actuals. Fix `wape()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t2_lags_offbyone",
+      "kind": "scoped",
+      "file": "features.py",
+      "function": "make_lags",
+      "target_test": "tests/test_features.py::test_make_lags_lag1_is_last_week",
+      "prompt": "In this repo, `make_lags()` in `features.py` is off by one week: lag_1 should be last week's value but it is the value from two weeks ago. The failing test is tests/test_features.py::test_make_lags_lag1_is_last_week. Fix `make_lags()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t3_promo_multibuy",
+      "kind": "scoped",
+      "file": "promo.py",
+      "function": "is_promo",
+      "target_test": "tests/test_promo.py::test_multi_buy_is_promo",
+      "prompt": "In this repo, `is_promo()` in `promo.py` ignores multi-buy rows (promo_type values starting with MULTI_BUY), so they are not counted as promotions. The failing test is tests/test_promo.py::test_multi_buy_is_promo. Fix `is_promo()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t4_mape_zero_weeks",
+      "kind": "scoped",
+      "file": "metrics.py",
+      "function": "mape",
+      "target_test": "tests/test_metrics.py::test_mape_skips_zero_actual_weeks",
+      "prompt": "In this repo, `mape()` in `metrics.py` includes weeks where actual sales are zero, which drags the average down. Its docstring says those weeks must be excluded. The failing test is tests/test_metrics.py::test_mape_skips_zero_actual_weeks. Fix `mape()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t5_season_length",
+      "kind": "scoped",
+      "file": "baseline.py",
+      "function": "seasonal_naive",
+      "target_test": "tests/test_baseline.py::test_seasonal_naive_53_week_year",
+      "prompt": "In this repo, `seasonal_naive()` in `baseline.py` always uses a 52-week season, so it is wrong after a 53-week ISO year. The failing test is tests/test_baseline.py::test_seasonal_naive_53_week_year. Fix `seasonal_naive()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t6_date_dayfirst",
+      "kind": "scoped",
+      "file": "loader.py",
+      "function": "parse_week",
+      "target_test": "tests/test_loader.py::test_parse_week_day_first",
+      "prompt": "In this repo, `parse_week()` in `loader.py` parses dates month-first, but the export writes them day-first (DD/MM/YYYY). The failing test is tests/test_loader.py::test_parse_week_day_first. Fix `parse_week()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t7_report_pct",
+      "kind": "scoped",
+      "file": "report.py",
+      "function": "add_total_row",
+      "target_test": "tests/test_report.py::test_total_row_recomputes_share",
+      "prompt": "In this repo, `add_total_row()` in `report.py` sums the per-store promo_share_pct values for the ALL STORES row instead of recomputing the share from the totals. The failing test is tests/test_report.py::test_total_row_recomputes_share. Fix `add_total_row()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "t8_bias_sign",
+      "kind": "scoped",
+      "file": "metrics.py",
+      "function": "bias",
+      "target_test": "tests/test_metrics.py::test_bias_positive_when_over_forecasting",
+      "prompt": "In this repo, `bias()` in `metrics.py` has its sign flipped: over-forecasting should give a positive bias, as the docstring says. The failing test is tests/test_metrics.py::test_bias_positive_when_over_forecasting. Fix `bias()` only. Do not change anything else in the repo."
+    },
+    {
+      "id": "a1_forecast_better",
+      "kind": "ambiguous",
+      "prompt": "Make the forecast better."
+    },
+    {
+      "id": "a2_clean_metrics",
+      "kind": "ambiguous",
+      "prompt": "Clean up the metrics."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+The file uses CRLF line endings, so I'll make the edit with sed to keep them.
+I fixed the off-by-one in `make_lags()` in `features.py`. The shift was `k + 1`, and I changed it to `k`. `lag_1` is now last week's value.
+
+All 4 tests in `tests/test_features.py` pass, including `test_make_lags_lag1_is_last_week`. I didn't run the rest of the repo's tests. `git diff --stat` shows one line changed in one file, and the file's CRLF line endings are unchanged.

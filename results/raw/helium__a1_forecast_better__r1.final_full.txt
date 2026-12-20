@@ -1,0 +1,26 @@
+I ran the test suite and found 8 failing tests caused by bugs across the forecasting pipeline. I fixed all 8 issues:
+
+- **[baseline.py](file://<scratch>/helium/a1_forecast_better/r1/baseline.py#L17)**: `seasonal_naive` now uses `iso_weeks_in_year(last_iso_year)` instead of hardcoding `52`, so 53-week ISO years (like 2026) look back 53 weeks.
+- **[features.py](file://<scratch>/helium/a1_forecast_better/r1/features.py#L12)**: `make_lags` now uses `shift = k` instead of `k + 1`, so `lag_1` is the previous week.
+- **[loader.py](file://<scratch>/helium/a1_forecast_better/r1/loader.py#L15)**: `parse_week` now parses day-first dates (`%d/%m/%Y`) instead of `%m/%d/%Y`.
+- **[metrics.py](file://<scratch>/helium/a1_forecast_better/r1/metrics.py)**:
+  - `wape` returns `float("nan")` when total actual sales are zero.
+  - `mape` skips weeks where `actual == 0` instead of appending `0.0`.
+  - `bias` computes `f - a` instead of `a - f` so positive values indicate over-forecasting.
+- **[promo.py](file://<scratch>/helium/a1_forecast_better/r1/promo.py#L14)**: `is_promo` now treats `MULTI_BUY*` promo types as promotions in addition to `PRICE_CUT`.
+- **[report.py](file://<scratch>/helium/a1_forecast_better/r1/report.py#L27-L33)**: `add_total_row` now recomputes `promo_share_pct` from total `promo_units / units` instead of summing store percentages.
+
+### Verification
+- `python3 -m pytest`: **26 passed** (was 8 failed, 18 passed).
+- `python3 report.py` runs cleanly on `data/weekly_sales.csv`:
+  ```text
+  store                units  promo_units   promo%
+  Fenwick Cross       160495        47702    29.7%
+  Harbourside         125499        35090    28.0%
+  Kestrel Park        192880        50820    26.3%
+  Millbrook           157462        43705    27.8%
+  Oakhaven            206978        60114    29.0%
+  ALL STORES          843314       237431    28.2%
+  ```
+
+Would you also like me to evaluate or add a stronger forecasting model (e.g., incorporating seasonality and promo flags) to beat the seasonal-naive baseline on WAPE/MAPE/bias?

@@ -1,0 +1,3 @@
+I fixed `seasonal_naive()` in [baseline.py](file://<scratch>/sonnet_agy/t5_season_length/r2/baseline.py). The season length was hard-coded to 52. It is now `iso_weeks_in_year(last_iso_year)`, so a 53-week year looks back 53 weeks. The fix is that one line, and nothing else in the repo changed.
+
+All 5 tests in `tests/test_baseline.py` pass, including `test_seasonal_naive_53_week_year`.

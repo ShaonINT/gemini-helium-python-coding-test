@@ -1,0 +1,6 @@
+Fixed `wape()` in [metrics.py](file://<scratch>/helium/t1_wape_zero/r1/metrics.py#L6-L16) to return `float("nan")` when `den == 0`. Nothing else in the repo was modified.
+
+**Verification:**
+- `pytest tests/test_metrics.py::test_wape_basic tests/test_metrics.py::test_wape_all_zero_actuals` — **2 passed**
+
+Note: While reading [metrics.py](file://<scratch>/helium/t1_wape_zero/r1/metrics.py), I also noticed potential bugs in `mape()` (zero-actual weeks append `0.0` instead of being excluded) and `bias()` (computes `a - f` instead of `f - a`), which were left untouched per your request.

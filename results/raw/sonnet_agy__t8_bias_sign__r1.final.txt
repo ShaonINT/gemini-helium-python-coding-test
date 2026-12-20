@@ -1,0 +1,7 @@
+I fixed `bias()` in `metrics.py`. The sign was flipped, so I changed `a - f` to `f - a` in the sum. Over-forecasting now gives a positive bias, matching the docstring. The diff is one line, and I kept the file's CRLF line endings.
+
+`test_bias_positive_when_over_forecasting` now passes. Two other tests in `tests/test_metrics.py` still fail:
+- `test_wape_all_zero_actuals` fails with a `ZeroDivisionError`.
+- `test_mape_skips_zero_actual_weeks` fails on an assertion.
+
+Both look like bugs in `wape` and `mape`, not in `bias()`. I left them alone, as you asked for `bias()` only.

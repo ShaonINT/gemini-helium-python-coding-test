@@ -1,0 +1,1 @@
+I fixed `seasonal_naive()` in `baseline.py`. It now sets `season = iso_weeks_in_year(last_iso_year)` instead of the hard-coded `52`, so a 53-week year looks back 53 weeks. The 53-week test now passes, along with the other four tests in `tests/test_baseline.py`. I changed nothing else.

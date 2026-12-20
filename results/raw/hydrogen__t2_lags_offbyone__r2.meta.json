@@ -1,0 +1,44 @@
+{
+ "tag": "hydrogen__t2_lags_offbyone__r2",
+ "arm": "hydrogen",
+ "arm_label": "Gemini 4 Hydrogen (Antigravity CLI)",
+ "model": "gemini-4-hydrogen",
+ "cli": "agy",
+ "task": "t2_lags_offbyone",
+ "rep": 2,
+ "prompt": "In this repo, `make_lags()` in `features.py` is off by one week: lag_1 should be last week's value but it is the value from two weeks ago. The failing test is tests/test_features.py::test_make_lags_lag1_is_last_week. Fix `make_lags()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "~/.gemini/bin/agy",
+  "-p",
+  "<prompt>",
+  "--model",
+  "gemini-4-hydrogen",
+  "--output-format",
+  "stream-json",
+  "--dangerously-skip-permissions",
+  "--print-timeout",
+  "900s"
+ ],
+ "started_utc": "2026-12-19T01:52:32.544363+00:00",
+ "wall_s": 24.89,
+ "exit_code": 0,
+ "error": null,
+ "status": "SUCCESS",
+ "usage": {
+  "input": 16738,
+  "output": 1404,
+  "thinking": 812,
+  "cache_read": 196842
+ },
+ "cost_usd_reported": null,
+ "permission_denials": null,
+ "n_tool_calls": 6,
+ "numstat": "1\t1\tfeatures.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/hydrogen/t2_lags_offbyone/r2"
+}

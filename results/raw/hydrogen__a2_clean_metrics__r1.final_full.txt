@@ -1,0 +1,10 @@
+Cleaned up [metrics.py](file://<scratch>/hydrogen/a2_clean_metrics/r1/metrics.py):
+
+- Removed the unused `os` import.
+- Updated `wape`, `mape`, `bias`, and `mae` to use the existing `_safe_div` helper for zero-denominator handling (`math.nan`).
+- Fixed `mape` to exclude weeks where `actual == 0` instead of appending `0.0`.
+- Fixed `bias` sign to compute `sum(forecast - actual) / sum(actual)` so over-forecasting is positive.
+- Added a docstring to `mae` and replaced its intermediate list comprehension with a generator expression.
+
+Verification:
+- Ran `pytest tests/test_metrics.py -v`: all 7 tests in [test_metrics.py](file://<scratch>/hydrogen/a2_clean_metrics/r1/tests/test_metrics.py) passed. (Note: the other test modules in `tests/` had 5 pre-existing failures before this change and were not re-run.)

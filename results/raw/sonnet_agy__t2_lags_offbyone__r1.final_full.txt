@@ -1,0 +1,4 @@
+The file uses CRLF line endings; I'll edit just that line.
+I fixed the off-by-one in `make_lags()` in `features.py`. The shift was `k + 1`, and it is now `k`. `test_make_lags_lag1_is_last_week` passes, and so do the other three tests in `tests/test_features.py`. The diff is that one line, and I kept the file's CRLF line endings.
+
+The full suite still has 7 failures, in `tests/test_metrics.py`, `tests/test_promo.py` and `tests/test_report.py`. I only saw four of them in the truncated output, and I didn't look into any of them. You asked me to change only `make_lags()`, so I left them alone.

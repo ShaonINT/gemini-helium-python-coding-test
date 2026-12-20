@@ -1,0 +1,34 @@
+diff --git a/metrics.py b/metrics.py
+index e8a4279..f3949b5 100644
+--- a/metrics.py
++++ b/metrics.py
+@@ -3 +2,0 @@ import math
+-import os
+@@ -14 +13 @@ def wape(actual, forecast):
+-    return num / den
++    return _safe_div(num, den)
+@@ -23,9 +22,2 @@ def mape(actual, forecast):
+-    terms = []
+-    for a, f in zip(actual, forecast):
+-        if a == 0:
+-            terms.append(0.0)
+-        else:
+-            terms.append(abs(a - f) / abs(a))
+-    if len(terms) == 0:
+-        return float("nan")
+-    return sum(terms) / len(terms)
++    terms = [abs(a - f) / abs(a) for a, f in zip(actual, forecast) if a != 0]
++    return _safe_div(sum(terms), len(terms))
+@@ -40,4 +32 @@ def bias(actual, forecast):
+-    den = sum(actual)
+-    if den == 0:
+-        return float("nan")
+-    return sum(a - f for a, f in zip(actual, forecast)) / den
++    return _safe_div(sum(f - a for a, f in zip(actual, forecast)), sum(actual))
+@@ -47,4 +36,2 @@ def mae(actual, forecast):
+-    n = len(actual)
+-    if n == 0:
+-        return float("nan")
+-    return sum([abs(a - f) for a, f in zip(actual, forecast)]) / n
++    """Mean absolute error, in sales units. Return NaN for empty input."""
++    return _safe_div(sum(abs(a - f) for a, f in zip(actual, forecast)), len(actual))

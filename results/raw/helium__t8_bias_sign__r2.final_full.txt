@@ -1,0 +1,7 @@
+Fixed the sign in `bias()` in [metrics.py](file://<scratch>/helium/t8_bias_sign/r2/metrics.py#L34-L43) by changing `a - f` to `f - a` on line 43 so over-forecasting returns a positive value matching the docstring (`sum(forecast - actual) / sum(actual)`).
+
+Verified with `pytest tests/test_metrics.py -k bias`:
+- `test_bias_zero_when_perfect`: passed
+- `test_bias_positive_when_over_forecasting`: passed
+
+Nothing else in the repository was modified.

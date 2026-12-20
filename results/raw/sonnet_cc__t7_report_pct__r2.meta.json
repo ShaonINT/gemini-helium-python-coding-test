@@ -1,0 +1,63 @@
+{
+ "tag": "sonnet_cc__t7_report_pct__r2",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "t7_report_pct",
+ "rep": 2,
+ "prompt": "In this repo, `add_total_row()` in `report.py` sums the per-store promo_share_pct values for the ALL STORES row instead of recomputing the share from the totals. The failing test is tests/test_report.py::test_total_row_recomputes_share. Fix `add_total_row()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:51:08.077514+00:00",
+ "wall_s": 10.84,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6939,
+  "output": 912,
+  "thinking": 0,
+  "cache_read": 194709
+ },
+ "cost_usd_reported": 0.056326900000000006,
+ "permission_denials": [
+  {
+   "tool_name": "Bash",
+   "tool_use_id": "toolu_01DzbBkSgahEFQZKuTetgMtc",
+   "tool_input": {
+    "command": "python - <<'E'\np='report.py'\ns=open(p).read()\ns=s.replace('''        total[\"promo_share_pct\"] += s[\"promo_share_pct\"]\n    return''','''    if total[\"units\"]:\n        total[\"promo_share_pct\"] = 100.0 * total[\"promo_units\"] / total[\"units\"]\n    return''')\nopen(p,'w').write(s)\nE\npython -m pytest tests/test_report.py -q 2>&1 | tail -5; git diff --stat"
+   }
+  }
+ ],
+ "n_tool_calls": 5,
+ "numstat": "2\t1\treport.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/t7_report_pct/r2"
+}

@@ -1,0 +1,9 @@
+Updated `is_promo()` in [promo.py](file://<scratch>/helium/t3_promo_multibuy/r2/promo.py#L6-L14) to also match `promo_type` values starting with `MULTI_BUY_PREFIX`:
+
+```python
+return promo_type == "PRICE_CUT" or promo_type.startswith(MULTI_BUY_PREFIX)
+```
+
+No other files were modified.
+
+**Verification:** `pytest` shows all 4 tests in [test_promo.py](file://<scratch>/helium/t3_promo_multibuy/r2/tests/test_promo.py) passing (including `test_multi_buy_is_promo`). The other 7 failures in the suite are pre-existing in unrelated test files (`test_baseline.py`, `test_features.py`, `test_loader.py`, `test_metrics.py`, `test_report.py`).

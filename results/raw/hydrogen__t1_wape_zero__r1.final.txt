@@ -1,0 +1,4 @@
+Fixed `wape()` in [metrics.py](file://<scratch>/hydrogen/t1_wape_zero/r1/metrics.py#L6-L16) to return `float("nan")` when `den == 0` instead of dividing by zero. No other code in the repository was modified.
+
+**Verification:**
+- `pytest tests/test_metrics.py -v`: `test_wape_basic` and `test_wape_all_zero_actuals` passed (5 passed, 2 pre-existing unrelated failures in `test_mape_skips_zero_actual_weeks` and `test_bias_positive_when_over_forecasting`).

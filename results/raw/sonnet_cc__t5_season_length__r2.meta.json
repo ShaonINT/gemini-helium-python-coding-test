@@ -1,0 +1,55 @@
+{
+ "tag": "sonnet_cc__t5_season_length__r2",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "t5_season_length",
+ "rep": 2,
+ "prompt": "In this repo, `seasonal_naive()` in `baseline.py` always uses a 52-week season, so it is wrong after a 53-week ISO year. The failing test is tests/test_baseline.py::test_seasonal_naive_53_week_year. Fix `seasonal_naive()` only. Do not change anything else in the repo.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:50:50.522579+00:00",
+ "wall_s": 8.84,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 6622,
+  "output": 689,
+  "thinking": 0,
+  "cache_read": 154048
+ },
+ "cost_usd_reported": 0.04876679999999999,
+ "permission_denials": [],
+ "n_tool_calls": 5,
+ "numstat": "1\t1\tbaseline.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "7 failed, 19 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/t5_season_length/r2"
+}

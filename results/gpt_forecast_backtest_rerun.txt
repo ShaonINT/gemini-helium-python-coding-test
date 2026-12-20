@@ -1,0 +1,3 @@
+Independent re-run, 19 Dec 2026, in runs/gpt_sol/a1_forecast_better/r2: python3 -B forecast.py
+Seasonal-naive WAPE  25.91%
+Smoothed WAPE        19.23%

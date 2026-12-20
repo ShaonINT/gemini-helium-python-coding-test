@@ -1,0 +1,42 @@
+{
+  "task": "t6_date_dayfirst",
+  "prompt": "In this repo, `parse_week()` in `loader.py` parses dates month-first, but the export writes them day-first (DD/MM/YYYY). The failing test is tests/test_loader.py::test_parse_week_day_first. Fix `parse_week()` only. Do not change anything else in the repo.",
+  "baseline": "4f3563fb8e14bca29c8d895d83f93872d4a29a8f",
+  "arms": {
+    "gpt_sol": {
+      "exit": 0,
+      "finished_s": 10.681,
+      "target_test": [
+        "1 passed in 0.00s"
+      ]
+    },
+    "sonnet_cc": {
+      "exit": 0,
+      "finished_s": 12.242,
+      "target_test": [
+        "1 passed in 0.00s"
+      ]
+    },
+    "sonnet_agy": {
+      "exit": 0,
+      "finished_s": 21.561,
+      "target_test": [
+        "1 passed in 0.00s"
+      ]
+    },
+    "hydrogen": {
+      "exit": 0,
+      "finished_s": 22.459,
+      "target_test": [
+        "1 passed in 0.00s"
+      ]
+    },
+    "helium": {
+      "exit": 0,
+      "finished_s": 22.48,
+      "target_test": [
+        "1 passed in 0.00s"
+      ]
+    }
+  }
+}

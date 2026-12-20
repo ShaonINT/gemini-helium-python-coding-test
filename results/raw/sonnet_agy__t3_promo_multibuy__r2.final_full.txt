@@ -1,0 +1,4 @@
+Files use CRLF line endings; I'll edit carefully.
+I fixed `is_promo()` in `promo.py`, and `test_multi_buy_is_promo` now passes. It also counts any `promo_type` that starts with `MULTI_BUY` (case-insensitive) as a promotion, alongside `PRICE_CUT`. I made it a one-line change, kept the file's CRLF line endings, and touched nothing else.
+
+All four tests in `tests/test_promo.py` pass. The full suite still has 7 failures, in other files such as `tests/test_metrics.py` and `tests/test_report.py`. Before my change it had 8, so the fix resolved one of them. I left the other 7 alone because you asked me to change only `is_promo()`. The `test_report.py` failure is about the share calculation, so it may be related to promo logic. I haven't looked into it.

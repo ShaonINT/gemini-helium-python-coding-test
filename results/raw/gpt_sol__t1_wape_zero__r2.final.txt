@@ -1,0 +1,3 @@
+Updated `wape()` to return `NaN` when total actual sales are zero. The only change is inside `wape()`.
+
+Both WAPE tests pass. The metrics suite still has two unrelated failures in `mape()` and `bias()`.

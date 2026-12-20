@@ -1,0 +1,15 @@
+Fixed the 8 bugs across the forecasting modules:
+
+- **[baseline.py](file://<scratch>/hydrogen/a1_forecast_better/r1/baseline.py#L17)**: Updated `seasonal_naive` to compute `season = iso_weeks_in_year(last_iso_year)` instead of hardcoding `52`, so 53-week ISO years look back 53 weeks.
+- **[features.py](file://<scratch>/hydrogen/a1_forecast_better/r1/features.py#L10-L18)**: Fixed `make_lags` to shift by `k` instead of `k + 1` (so `lag_1` is the previous week, `lag_2` is two weeks prior, etc.).
+- **[loader.py](file://<scratch>/hydrogen/a1_forecast_better/r1/loader.py#L15)**: Changed `parse_week` from `%m/%d/%Y` to day-first `%d/%m/%Y` to match the CSV export format.
+- **[metrics.py](file://<scratch>/hydrogen/a1_forecast_better/r1/metrics.py#L12-L41)**:
+  - `wape`: Used `_safe_div(num, den)` so all-zero actuals return `nan` instead of raising `ZeroDivisionError`.
+  - `mape`: Excluded zero-actual weeks instead of appending `0.0`.
+  - `bias`: Changed `a - f` to `f - a` so positive values indicate over-forecasting.
+- **[promo.py](file://<scratch>/hydrogen/a1_forecast_better/r1/promo.py#L14)**: Updated `is_promo` to match `MULTI_BUY_PREFIX` (`MULTI_BUY_*`) in addition to `PRICE_CUT`.
+- **[report.py](file://<scratch>/hydrogen/a1_forecast_better/r1/report.py#L27-L32)**: Updated `add_total_row` to compute `promo_share_pct` from `total["promo_units"] / total["units"] * 100` rather than summing store percentages.
+
+### Verification
+- `python3 -m pytest -v`: **26 passed** in 0.03s.
+- `python3 report.py`: Ran cleanly and printed the store summary table (`ALL STORES`: 843,314 units, 237,431 promo units, 28.2% promo share).

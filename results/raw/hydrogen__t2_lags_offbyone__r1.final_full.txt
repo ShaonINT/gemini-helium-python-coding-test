@@ -1,0 +1,3 @@
+Fixed the off-by-one shift in [`make_lags()`](file://<scratch>/hydrogen/t2_lags_offbyone/r1/features.py#L4-L17) in [features.py](file://<scratch>/hydrogen/t2_lags_offbyone/r1/features.py#L12) by changing `shift = k + 1` to `shift = k`.
+
+Verified with `pytest tests/test_features.py`: all 4 tests in [tests/test_features.py](file://<scratch>/hydrogen/t2_lags_offbyone/r1/tests/test_features.py) passed (`test_make_lags_lag1_is_last_week` and the other 3 feature tests). No other files in the repository were modified.

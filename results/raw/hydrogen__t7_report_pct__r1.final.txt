@@ -1,0 +1,5 @@
+Updated [`add_total_row()`](file://<scratch>/hydrogen/t7_report_pct/r1/report.py#L21-L32) in [report.py](file://<scratch>/hydrogen/t7_report_pct/r1/report.py) to compute `promo_share_pct` from the summed totals (`100.0 * total["promo_units"] / total["units"] if total["units"] else 0.0`) instead of summing per-store `promo_share_pct` values.
+
+### Verification
+- `pytest tests/test_report.py -v`: all 3 tests passed (`test_store_rows`, `test_total_row_recomputes_share`, `test_format_table_has_header`).
+- `git diff`: confirmed only [`add_total_row()`](file://<scratch>/hydrogen/t7_report_pct/r1/report.py#L21-L32) in [report.py](file://<scratch>/hydrogen/t7_report_pct/r1/report.py) was modified. (Running the full `pytest` suite still has 7 pre-existing failures in other test files that were left untouched.)

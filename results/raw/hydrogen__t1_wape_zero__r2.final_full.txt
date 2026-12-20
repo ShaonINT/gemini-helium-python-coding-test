@@ -1,0 +1,5 @@
+Updated `wape()` in [metrics.py](file://<scratch>/hydrogen/t1_wape_zero/r2/metrics.py#L6-L14) to use `_safe_div(num, den)` so that zero total actual sales return `math.nan` (`float("nan")`) instead of raising `ZeroDivisionError`.
+
+Verification:
+- `pytest tests/test_metrics.py::test_wape_all_zero_actuals tests/test_metrics.py::test_wape_basic`: 2 passed.
+- `git diff` confirmed only `wape()` in [metrics.py](file://<scratch>/hydrogen/t1_wape_zero/r2/metrics.py) was changed.

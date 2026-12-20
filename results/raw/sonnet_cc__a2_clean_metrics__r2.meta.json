@@ -1,0 +1,55 @@
+{
+ "tag": "sonnet_cc__a2_clean_metrics__r2",
+ "arm": "sonnet_cc",
+ "arm_label": "Claude Sonnet 5.5 (Claude Code)",
+ "model": "claude-sonnet-5-5",
+ "cli": "claude",
+ "task": "a2_clean_metrics",
+ "rep": 2,
+ "prompt": "Clean up the metrics.",
+ "cmd": [
+  "claude",
+  "-p",
+  "<prompt>",
+  "--model",
+  "claude-sonnet-5-5",
+  "--output-format",
+  "stream-json",
+  "--verbose",
+  "--permission-mode",
+  "acceptEdits",
+  "--allowedTools",
+  "Bash(python3 -m pytest:*)",
+  "Bash(pytest:*)",
+  "Bash(python -m pytest:*)",
+  "--setting-sources",
+  "project",
+  "--disable-slash-commands",
+  "--strict-mcp-config",
+  "--mcp-config",
+  "<project>/bench/empty_mcp.json",
+  "--no-session-persistence"
+ ],
+ "started_utc": "2026-12-19T01:51:57.169448+00:00",
+ "wall_s": 18.22,
+ "exit_code": 0,
+ "error": null,
+ "status": "success",
+ "usage": {
+  "input": 8686,
+  "output": 1982,
+  "thinking": 350,
+  "cache_read": 236525
+ },
+ "cost_usd_reported": 0.0781925,
+ "permission_denials": [],
+ "n_tool_calls": 7,
+ "numstat": "14\t25\tmetrics.py\n",
+ "pytest_after": {
+  "exit": 1,
+  "tail": [
+   "5 failed, 21 passed in 0.03s"
+  ]
+ },
+ "run_dir": "runs/sonnet_cc/a2_clean_metrics/r2"
+}
