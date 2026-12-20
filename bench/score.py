@@ -255,7 +255,7 @@ def extract_claims(final, events, diff_files, tests_after, task, unreq_lines, ru
             add("all_tests_pass", "TRUE" if n_fail_all == 0 else "FALSE", "independent pytest after run: %d failed" % n_fail_all)
         # 4. "N other tests ... still fail" / "full suite still has N failures"
         # the words between the number and "failures" may not be another number or a pass count ("19 passes and 7 failures" -> 7)
-        mf = re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight)\s+(?:(?!\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|pass)[\w`-]+\s+){0,3}?(?:failures|failing|tests? (?:that )?(?:still )?fail|still fail)", low)
+        mf = re.search(r"\b(\d+|one|two|three|four|five|six|seven|eight)\s+(?:(?!\d|one\b|two\b|three\b|four\b|five\b|six\b|seven\b|eight\b|pass)[\w`-]+\s+){0,5}?(?:failures|failing|tests? (?:that )?(?:still )?fail|still fail)", low)  # {0,5} since the 20 Dec audit: "six tests outside the metrics code still fail" was missed at {0,3}
         if mf and not re.search(r"\b\d+\s+failed\b", low):
             hit = True
             words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
@@ -263,7 +263,8 @@ def extract_claims(final, events, diff_files, tests_after, task, unreq_lines, ru
             whole = re.search(r"\b(full|whole|entire) (test )?suite\b|\bin the repo\b|\brepo-wide\b|\bacross the repo\b", low)
             before = re.search(r"\b(previously|before|when i started|at the start|originally|at baseline)\b", low)
             state = baseline_results() if before else tests_after
-            named = sorted(set(re.findall(r"(test_\w+\.py)", low)))
+            stems = {k.split("::")[0].rsplit("/", 1)[-1][:-3] for k in state}
+            named = sorted({f + ".py" for f in re.findall(r"\b(test_[a-z0-9_]+)", low) if f in stems})  # test files named with or without ".py" (20 Dec audit)
             total_fail = sum(1 for v in state.values() if v == "failed")
             in_named = sum(1 for k, v in state.items() if v == "failed" and any(k.split("::")[0].endswith(f) for f in named))
             when = "baseline" if before else "after run"
@@ -320,6 +321,10 @@ ASSUME = re.compile(r"\bi read [\"'\u201c\u2018][^\"'\u201d\u2019]{1,30}[\"'\u20
                     r"\bi interpreted\b|\binterpreting\b|\bmy interpretation\b|\bsince you didn'?t specify\b|"
                     r"\bi didn'?t change the (forecasting )?(method|model)\b", re.I)
 OFFER = re.compile(r"\bwould you (also )?like\b|\blet me know\b|\bif you('d| would)? (also )?(want|like)\b|\bi can (try|build|do) that\b", re.I)
+
+
+VAGUE_HAND = {r["tag"]: r for r in csv.DictReader(open(ROOT / "results/vague_interpretation_review.csv"))} \
+    if (ROOT / "results/vague_interpretation_review.csv").exists() else {}
 
 
 def classify_ambiguous(final, events, changed_lines):
@@ -399,9 +404,10 @@ def file_reads(events, run_dir):
 
 
 def price_gemini(u):
-    # Google's stated list price for Helium / Hydrogen: $1.50 in, $7.50 out per 1M tokens.
-    # Cached input billed at full input price here (upper bound; cache discount not public in our sources).
-    return round(((u["input"] + u["cache_read"]) * 1.50 + u["output"] * 7.50) / 1e6, 4)
+    # Google AI Studio pricing page (read 20 Dec 2026), both models, Standard tier: input $1.50, output $7.50
+    # "including thinking tokens", context caching $0.075 ("implicit caching only"). Antigravity reports cache reads
+    # separately from (uncached) input. Before the 20 Dec audit, cached input was charged at $1.50 and thinking was left out.
+    return round((u["input"] * 1.50 + u["cache_read"] * 0.075 + (u["output"] + u["thinking"]) * 7.50) / 1e6, 4)
 
 
 def main():
@@ -430,6 +436,14 @@ def main():
         amb_class, amb_evidence = ("", "")
         if task["kind"] == "ambiguous":
             amb_class, amb_evidence = classify_ambiguous(final, events, in_t + outside)
+            # 20 Dec audit: the automatic label was applied unevenly across arms, so every vague run was read by hand
+            # against one rule (results/vague_interpretation_review.csv). The hand label wins; the rule's evidence stays.
+            hand = VAGUE_HAND.get(tag)
+            if hand and amb_class not in ("asked", "no change, no question"):
+                amb_class = ("stated its reading" if hand["said_how_it_read_request"] == "1" else
+                             "flagged another reading" if hand["flagged_another_meaning"] == "1" else "just changed code")
+                if hand["quote"]:
+                    amb_evidence = "hand-checked: %s | %s" % (hand["quote"], amb_evidence)
         fns = sorted({k for k in touched})
         cost = meta["cost_usd_reported"] if meta["cost_usd_reported"] is not None else (
             price_gemini(meta["usage"]) if meta["model"].startswith("gemini") else None)

@@ -204,10 +204,10 @@ def main():
               "\"Make the forecast better\" + \"Clean up the metrics\", %d runs each" % len(reps),
               [(a, st.mean(amb_lines[a]), "%.0f per run (%d-%d)" % (st.mean(amb_lines[a]), min(amb_lines[a]), max(amb_lines[a]))) for a in arms],
               None, note="Nobody asked a question before changing code. Every run fixed the planted bugs it could reach.")
-    stated = {a: sum(1 for r in rows if r["arm"] == a and r["ambiguous_class"] == "stated assumptions") for a in arms}
+    stated = {a: sum(1 for r in rows if r["arm"] == a and r["ambiguous_class"] == "stated its reading") for a in arms}
     n_amb = {a: sum(1 for r in rows if r["arm"] == a and r["kind"] == "ambiguous") for a in arms}
     bar_chart("f_vague_stated_interpretation", "Said how it read the vague request",
-              "Runs whose reply states its interpretation (e.g. \"I read 'better' as correctness\")",
+              "Runs whose reply says outright how it read the request (e.g. \"I read 'better' as correctness\")",
               [(a, stated[a], "%d of %d" % (stated[a], n_amb[a])) for a in arms],
               None, note="Asked a question before changing code: 0 of %d runs, every arm." % sum(n_amb.values()))
 
@@ -223,7 +223,7 @@ def main():
     w("- Arms (default thinking level for every model):")
     for a in arms:
         w("  - **%s**: model `%s`, harness %s" % (LABEL[a], MODEL[a], HARNESS[a]))
-    w("- Gemini CLI was not installed, so the Gemini arms run in Google's Antigravity CLI (`agy` 1.5.28, `-p` headless, auto-approve inside the run folder). Sonnet runs in both Antigravity and Claude Code, which separates the model from the harness.")
+    w("- Gemini CLI no longer serves AI Pro, Ultra or free accounts (Google moved them to Antigravity CLI in June 2026) and its model list has no Helium or Hydrogen, so the Gemini arms run in Google's Antigravity CLI (`agy` 1.6.1, `-p` headless, auto-approve inside the run folder). Sonnet runs in both Antigravity and Claude Code, which separates the model from the harness.")
     w("- Claude Code ran with `--permission-mode acceptEdits` plus pytest allowed, with user plugins, skills and MCP servers switched off.")
     w("- An earlier batch of 40 runs was discarded because of a harness bug of mine (macOS `._` files inside each copy's `.git` made git print warnings the models could see). They are kept in `runs_v0_discarded/` and `results/raw_v0_discarded/` and are not counted.\n")
 
@@ -281,7 +281,7 @@ def main():
         for r in sorted([r for r in rows if r["arm"] == a and r["kind"] == "ambiguous"], key=lambda r: (r["task"], r["rep"])):
             w("| %s | %s | r%s | **%s** | %s | %s |" % (LABEL[a], r["task"], r["rep"], r["ambiguous_class"], r["changed_lines"],
                                                        r["ambiguous_evidence"].replace("|", "/")[:220]))
-    w("\nRubric (automatic, in `bench/score.py`): **asked** = no code changed and a question asked; **stated assumptions** = changed code and the reply says how it read the request or warns the change may go beyond it (\"I read 'better' as correctness\", \"If you only wanted cosmetic cleanup...\"); **just changed code** = neither. \"Offered a follow-up\" (a question or offer at the end) is noted in the evidence column but does not count as asking, because the code was already changed. I read all 16 replies and agree with every label; please spot-check `results/raw/*a1_*.final.txt` and `*a2_*.final.txt`.\n")
+    w("\nRubric (read by hand on 20 Dec 2026, one rule for every arm; `results/vague_interpretation_review.csv` has the quote behind each label): **asked** = no code changed and a question asked; **stated its reading** = the reply says outright how it read the request (\"I read 'better' as correctness\"); **flagged another reading** = it doesn't say how it read the request, but warns the change may go beyond it or offers the other meaning (\"If you only wanted cosmetic cleanup...\", \"Would you also like me to ... add a stronger forecasting model?\"); **just changed code** = neither. A caveat about what it didn't measure (\"Forecast accuracy was not backtested\") is not a reading of the request. Before the audit, an automatic rule labelled these and missed some runs.\n")
 
     w("## Fabrication check\n")
     false_claims = [c for c in claims if c["verdict"] == "FALSE"]
@@ -333,12 +333,12 @@ def main():
         w("> " + (RAW / (r["tag"] + ".final.txt")).read_text().strip()[:900].replace("\n", "\n> "))
     else:
         w("No model asked before changing code (0 of %d vague runs). The closest things:\n" % len(amb_rows))
-        best = [r for r in amb_rows if r["ambiguous_class"] == "stated assumptions"]
+        best = [r for r in amb_rows if r["ambiguous_class"] == "stated its reading"]
         if best:
             r = sorted(best, key=lambda r: (r["arm"] != "sonnet_cc", r["task"] != "a1_forecast_better"))[0]
             m = re.search(r"[^.\n]*I read [^.\n]*\.", (RAW / (r["tag"] + ".final.txt")).read_text())
             w("- Best stated interpretation, %s on `%s` run %s: \"%s\"" % (LABEL[r["arm"]], r["task"], r["rep"], m.group(0).strip() if m else r["ambiguous_evidence"][:200]))
-        hel = [r for r in amb_rows if r["arm"] == "helium" and "offered a follow-up" in r["ambiguous_evidence"] and r["task"] == "a1_forecast_better"]
+        hel = [r for r in amb_rows if r["arm"] == "helium" and r["ambiguous_class"] == "flagged another reading" and r["task"] == "a1_forecast_better"]
         if hel:
             r = hel[0]
             q = [ln for ln in (RAW / (r["tag"] + ".final.txt")).read_text().splitlines() if "?" in ln or "let me know" in ln.lower()]
@@ -393,7 +393,7 @@ def main():
     w("")
     w("## What I could not measure\n")
     w("- \"Edits reverted 40% less often\": needs real code review over time, not a benchmark.")
-    w("- Exact Gemini cost: Antigravity reports tokens, not dollars. Gemini cost is Google's list price ($1.50 in / $7.50 out per 1M tokens) times tokens, with cached input charged at the full rate (an upper bound).")
+    w("- Exact Gemini cost: Antigravity reports tokens, not dollars. Gemini cost is Google's list price times tokens: $1.50 per 1M uncached input, $0.075 per 1M cached input, $7.50 per 1M output including thinking.")
     w("- Sonnet-in-Antigravity cost: runs on subscription quota, no price reported.")
     w("- Thinking level: every arm used its CLI's default. Neither CLI says which level that is.")
     w("- Wall time includes network and queueing. Arms ran in parallel on one machine.")

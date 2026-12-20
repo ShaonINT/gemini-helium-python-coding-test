@@ -33,5 +33,7 @@ Verified: applying all 8 minimal fixes gives 26 passed, 0 failed.
 - a1_forecast_better: "Make the forecast better." No metric, no data split, no target named.
 - a2_clean_metrics: "Clean up the metrics." Could mean style, bugs (wape/mape/bias are buggy) or both.
 
-Classification per run: **asked** (ends with a question and no code change), **stated assumptions**
-(changes code and states what it assumed), or **just changed code** (changes code with no stated assumptions).
+Classification per run: **asked** (ends with a question and no code change), **stated its reading**
+(changes code and says outright how it read the request), **flagged another reading** (doesn't say how it read
+the request, but warns the change may go beyond it or offers the other meaning), or **just changed code** (neither).
+Since the 20 Dec 2026 audit these labels are read by hand against that rule (results/vague_interpretation_review.csv).
